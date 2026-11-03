@@ -5,7 +5,30 @@ import type { NextConfig } from "next";
 /** Raiz do projeto: impede o Next de adotar um package-lock.json de uma pasta acima. */
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 
+const isDev = process.env.NODE_ENV !== "production";
+
+/**
+ * CSP em modo Report-Only: o navegador só relata violações no console, sem
+ * bloquear nada. Depois de validar em produção, trocar a chave para
+ * `Content-Security-Policy`. `unsafe-inline` em script é exigido pelo Next sem
+ * nonce; `unsafe-eval` só no dev (React Refresh).
+ */
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  "worker-src 'self' blob:",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join("; ");
+
 const securityHeaders = [
+  { key: "Content-Security-Policy-Report-Only", value: contentSecurityPolicy },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },

@@ -50,8 +50,11 @@ export const contactSchema = z.object({
       (value) => value,
       "Para enviar, é preciso concordar com o uso dos dados para responder ao contato.",
     ),
-  /** Honeypot anti-spam: invisível para pessoas, então deve ficar vazio. */
-  website: z.string().max(0).optional(),
+  /**
+   * Honeypot anti-spam: invisível para pessoas, então deve ficar vazio. Não é
+   * rejeitado aqui: a action responde "ok" ao robô sem encaminhar nada.
+   */
+  website: z.string().max(500).optional(),
   /** Momento em que o formulário foi aberto (ms), para descartar envios automáticos. */
   startedAt: z.number().int().nonnegative(),
 });

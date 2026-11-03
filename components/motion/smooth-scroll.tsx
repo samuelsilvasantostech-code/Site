@@ -20,7 +20,7 @@ function anchorY(target: Element) {
 
 function findHash(hash: string) {
   try {
-    return hash.length > 1 ? document.querySelector(decodeURIComponent(hash)) : null;
+    return hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
   } catch {
     return null;
   }

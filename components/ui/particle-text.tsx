@@ -20,6 +20,7 @@ export function ParticleText({ text }: { text: string }) {
     if (!canvas || !ctx) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let disposed = false;
     let particles: Particle[] = [];
     let width = 0;
     let height = 0;
@@ -34,6 +35,11 @@ export function ParticleText({ text }: { text: string }) {
     function setup() {
       width = canvas!.clientWidth;
       height = canvas!.clientHeight;
+      // Canvas oculto ou ainda sem layout: getImageData(0, 0, 0, 0) lançaria erro.
+      if (!width || !height) {
+        particles = [];
+        return;
+      }
       canvas!.width = width * dpr;
       canvas!.height = height * dpr;
       // Amostra os pixels do texto para saber onde cada partícula deve parar.
@@ -89,7 +95,9 @@ export function ParticleText({ text }: { text: string }) {
 
     setup();
     // Com a fonte da marca carregada, refaz a amostragem do texto.
-    void document.fonts.ready.then(setup);
+    void document.fonts.ready.then(() => {
+      if (!disposed) setup();
+    });
     if (window.matchMedia(MOTION_REDUCED).matches) {
       void document.fonts.ready.then(() => {
         start = performance.now() - 3600; // ponto do ciclo com o texto formado
@@ -112,6 +120,7 @@ export function ParticleText({ text }: { text: string }) {
     const onResize = () => setup();
     window.addEventListener("resize", onResize);
     return () => {
+      disposed = true;
       running = false;
       cancelAnimationFrame(frame);
       observer.disconnect();
