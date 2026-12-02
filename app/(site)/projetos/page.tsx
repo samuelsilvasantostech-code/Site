@@ -12,13 +12,15 @@ import {
   type ProjectArea,
   type ProjectKind,
 } from "@/content/data";
-import { canonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Projetos de automação e integração de sistemas",
-  description:
-    "Exemplos reais de automação de processos, integração de sistemas por APIs e webhooks e centralização de dados: problema, solução, fluxo e tecnologias.",
-  alternates: canonical("/projetos"),
+  ...pageMetadata({
+    title: "Projetos de automação, integração e sites",
+    description:
+      "Exemplos reais de automação de processos, integração de sistemas por APIs e webhooks e centralização de dados: problema, solução, fluxo e tecnologias.",
+    path: "/projetos",
+  }),
 };
 
 /* Só mostra as origens que existem na lista (cliente, fundador ou demonstração). */

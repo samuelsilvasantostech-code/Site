@@ -61,6 +61,44 @@ function IntegrationVisual() {
   );
 }
 
+/** Sites: uma página se montando, bloco a bloco, dentro da janela do navegador. */
+function SitesVisual() {
+  const blocks = ["h-3 w-1/3", "h-6 w-4/5", "h-3 w-3/5", "grid grid-cols-3 gap-2.5"];
+  return (
+    <div className="mx-auto w-full max-w-xl overflow-hidden rounded-xl border border-line-strong bg-background/60">
+      <div className="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
+        {[0, 1, 2].map((dot) => (
+          <span key={dot} className="size-2 rounded-full bg-line-strong" />
+        ))}
+        <span className="ml-3 h-4 flex-1 rounded-md border border-line font-mono text-[0.6rem] leading-4 text-muted-foreground">
+          &nbsp;suaempresa.com.br
+        </span>
+      </div>
+      <div className="grid gap-3 p-5">
+        {blocks.map((block, i) =>
+          i === blocks.length - 1 ? (
+            <div key={block} className={block}>
+              {[0, 1, 2].map((card) => (
+                <span
+                  key={card}
+                  className="viz-row h-12 rounded-lg border border-line"
+                  style={{ animationDelay: `${(i + card * 0.4) * 0.7}s` }}
+                />
+              ))}
+            </div>
+          ) : (
+            <span
+              key={block}
+              className={`viz-row block rounded-md bg-line-strong ${block}`}
+              style={{ animationDelay: `${i * 0.7}s` }}
+            />
+          ),
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** Consultoria: um gráfico que se desenha, de diagnóstico a melhoria. */
 function ConsultingVisual() {
   return (
@@ -96,6 +134,7 @@ function ConsultingVisual() {
 const VISUALS: Record<ServiceSlug, () => React.JSX.Element> = {
   automacao: AutomationVisual,
   integracao: IntegrationVisual,
+  sites: SitesVisual,
   ia: () => <ParticleText text="IA" />,
   consultoria: ConsultingVisual,
 };

@@ -11,6 +11,7 @@ import { TrackedLink } from "./tracked-link";
 const LAYOUT: Record<Service["slug"], string> = {
   automacao: "lg:col-span-7",
   integracao: "lg:col-span-5",
+  sites: "lg:col-span-12",
   ia: "lg:col-span-5",
   consultoria: "lg:col-span-7",
 };

@@ -26,7 +26,8 @@ test.describe("página inicial", () => {
       .getByRole("link", { name: /Solicitar diagnóstico/ })
       .first()
       .click();
-    await expect(page).toHaveURL(/\/contato$/);
+    // Folga para o modo dev, que compila a página de destino no primeiro acesso.
+    await expect(page).toHaveURL(/\/contato$/, { timeout: 15_000 });
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Vamos conversar sobre o que sua empresa precisa melhorar?",
     );
@@ -35,7 +36,7 @@ test.describe("página inicial", () => {
   test("CTA secundário leva à página de serviços", async ({ page }) => {
     await gotoReady(page, "/");
     await page.getByRole("link", { name: "Conhecer soluções" }).click();
-    await expect(page).toHaveURL(/\/servicos$/);
+    await expect(page).toHaveURL(/\/servicos$/, { timeout: 15_000 });
   });
 
   test("mostra o aviso de origem dos projetos e nenhuma métrica não verificada", async ({
@@ -50,7 +51,7 @@ test.describe("página inicial", () => {
     await gotoReady(page, "/");
     const html = page.locator("html");
     await expect(html).toHaveClass(/dark/);
-    await page.getByRole("button", { name: "Alternar tema claro e escuro" }).click();
+    await page.getByRole("button", { name: "Mudar para tema claro" }).click();
     await expect(html).toHaveClass(/light/);
   });
 });

@@ -2,6 +2,7 @@ import {
   CompassIcon,
   DatabaseIcon,
   FileCheckIcon,
+  LayoutTemplateIcon,
   MessageSquareTextIcon,
   NetworkIcon,
   PlugIcon,
@@ -29,6 +30,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   "file-check": FileCheckIcon,
   shield: ShieldCheckIcon,
   message: MessageSquareTextIcon,
+  layout: LayoutTemplateIcon,
 };
 
 /** Ícone em um quadrado com borda fina e um toque do gradiente da marca. */

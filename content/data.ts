@@ -26,18 +26,20 @@ export type IconName =
   | "target"
   | "file-check"
   | "shield"
-  | "message";
+  | "message"
+  | "layout";
 
 export type Metric = { value: string; label: string };
 
 /**
- * Origem de um projeto. Clientes da SSNEX, experiência do fundador e
- * demonstrações são sempre identificados de forma diferente.
+ * Origem de um projeto. Clientes da SSNEX, projetos com a Kentro Sistemas,
+ * experiência do fundador e demonstrações são sempre identificados de forma
+ * diferente.
  */
-export type ProjectKind = "cliente" | "fundador" | "demonstracao";
+export type ProjectKind = "cliente" | "kentro" | "autoral" | "fundador" | "demonstracao";
 
 /** Área do projeto, usada nos filtros da página /projetos. */
-export type ProjectArea = "automacao" | "integracao" | "dados";
+export type ProjectArea = "produto" | "automacao" | "integracao" | "dados";
 
 export type CaseStudy = {
   kind: ProjectKind;
@@ -75,11 +77,11 @@ export type CaseStudy = {
 /** Tecnologias agrupadas por finalidade (sem parcerias ou certificações implícitas). */
 export type TechGroup = { name: string; purpose: string; items: string[] };
 
-export type ServiceSlug = "automacao" | "integracao" | "ia" | "consultoria";
+export type ServiceSlug = "automacao" | "integracao" | "sites" | "ia" | "consultoria";
 
 export type Service = {
   slug: ServiceSlug;
-  /** Automação e integração são o foco; IA e consultoria complementam. */
+  /** Automação, integração e sites são o foco; IA e consultoria complementam. */
   tier: "principal" | "complementar";
   icon: IconName;
   name: string;
@@ -137,7 +139,7 @@ export const profile = {
 export const seo = {
   title: `${brand.name} | Automação de processos e integração de sistemas para empresas`,
   description:
-    "Consultoria de tecnologia para pequenas e médias empresas: automação de processos, integração de sistemas e APIs, soluções com inteligência artificial e suporte tecnológico.",
+    "Consultoria de tecnologia para pequenas e médias empresas: automação de processos, integração de sistemas e APIs, criação de sites e sistemas web, soluções com inteligência artificial e suporte tecnológico.",
   ogAlt: `${brand.name} ${brand.descriptor}: Your systems. More possibilities.`,
   knowsAbout: [
     "Automação de processos",
@@ -149,6 +151,8 @@ export const seo = {
     "CRM",
     "Atendimento omnichannel",
     "Inteligência artificial",
+    "Criação de sites",
+    "Desenvolvimento web",
     "BigQuery",
     "Power BI",
     "SQL",
@@ -213,7 +217,7 @@ export const ui = {
 export const hero = {
   headline: "Sua empresa pode trabalhar melhor. A tecnologia precisa acompanhar.",
   description:
-    "Conectamos sistemas, automatizamos processos e desenvolvemos soluções digitais para empresas que querem operar com mais eficiência.",
+    "Conectamos sistemas, automatizamos processos e criamos sites e sistemas web para empresas que querem operar com mais eficiência.",
   secondaryCta: { label: "Conhecer soluções", href: "/servicos" },
   /** Rótulos da ilustração de sistemas conectados (decorativa). */
   diagram: {
@@ -257,7 +261,7 @@ export const problems = {
 export const services: { headline: string; intro: string; items: Service[] } = {
   headline: "Soluções tecnológicas para sua operação",
   intro:
-    "Automação e integração são o centro do trabalho. Inteligência artificial e consultoria entram quando agregam valor real.",
+    "Automação, integração e sites são o centro do trabalho. Inteligência artificial e consultoria entram quando agregam valor real.",
   items: [
     {
       slug: "automacao",
@@ -333,6 +337,45 @@ export const services: { headline: string; intro: string; items: Service[] } = {
         "Custos de API, planos ou licenças dos sistemas envolvidos.",
         "Desenvolvimento dentro dos sistemas de terceiros.",
         "Manutenção contínua, quando contratada.",
+      ],
+    },
+    {
+      slug: "sites",
+      tier: "principal",
+      icon: "layout",
+      name: "Criação de Sites e Sistemas Web",
+      summary:
+        "Sites, páginas e plataformas web rápidos, claros e ligados aos sistemas da empresa.",
+      description:
+        "Um site lento, confuso ou desatualizado afasta clientes e não gera contato. Criamos sites institucionais, páginas de venda, áreas de membros e sistemas web sob medida, com mensagem clara, bom desempenho e integração com as ferramentas que a empresa já usa.",
+      examples: [
+        "Sites institucionais e páginas de apresentação.",
+        "Páginas de venda e de captura de contatos.",
+        "Áreas de membros e plataformas de cursos.",
+        "Painéis e sistemas web internos.",
+        "Formulários ligados ao CRM e ao WhatsApp.",
+      ],
+      cta: "Explorar criação de sites",
+      problems: [
+        "O site não explica o que a empresa faz, e o visitante vai embora sem entrar em contato.",
+        "Atualizar um texto ou uma página depende de alguém técnico.",
+        "Os contatos do site chegam por e-mail e se perdem antes de virar atendimento.",
+      ],
+      deliverables: [
+        "Estrutura e textos organizados a partir do que o cliente precisa entender.",
+        "Site ou sistema publicado, rápido no celular e no computador.",
+        "Boas práticas de acessibilidade, SEO e segurança desde o início.",
+        "Formulários e contatos ligados aos sistemas da empresa.",
+      ],
+      included: [
+        "Planejamento das páginas e do conteúdo dentro do escopo.",
+        "Desenvolvimento, testes e publicação.",
+        "Orientação para a equipe atualizar o conteúdo, quando previsto.",
+      ],
+      separate: [
+        "Domínio, hospedagem e licenças de terceiros.",
+        "Produção de fotos, vídeos e identidade visual.",
+        "Novas páginas, funcionalidades e manutenção contínua, quando contratadas.",
       ],
     },
     {
@@ -470,7 +513,7 @@ export const principles = {
 export const finalCta = {
   headline: "Vamos identificar onde a tecnologia pode melhorar sua operação?",
   description:
-    "Conte um pouco sobre o processo que deseja melhorar. A partir disso, podemos avaliar os próximos passos.",
+    "Conte um pouco sobre o processo que deseja melhorar. O diagnóstico é gratuito e sem compromisso.",
   secondaryLabel: "Falar com a SSNEX",
   whatsappMessage:
     "Olá! Vim pelo site da SSNEX e quero conversar sobre um desafio da minha empresa.",
@@ -482,10 +525,11 @@ export const finalCta = {
 
 /** Aviso de origem exibido junto dos projetos. Ajuste se a autoria for mais específica. */
 export const portfolioDisclaimer =
-  "Os exemplos apresentados demonstram experiências e soluções técnicas desenvolvidas pelo fundador ao longo de sua trajetória profissional. Nem todos representam projetos contratados diretamente pela SSNEX. Informações confidenciais e dados de clientes não são divulgados.";
+  "Os exemplos apresentados demonstram experiências e soluções técnicas desenvolvidas pelo fundador em sua trajetória profissional, incluindo projetos com a Kentro Sistemas, onde atua como Analista de Implantação. Nem todos representam projetos contratados diretamente pela SSNEX. Informações confidenciais e dados de clientes não são divulgados.";
 
 /** Filtros da página /projetos. */
 export const projectAreas: Record<ProjectArea, string> = {
+  produto: "Produtos digitais",
   automacao: "Automação",
   integracao: "Integração",
   dados: "Dados",
@@ -496,10 +540,19 @@ export const projectKinds: Record<ProjectKind, { label: string; description: str
     label: "Projeto SSNEX",
     description: "Projeto contratado e entregue diretamente pela SSNEX, publicado com autorização.",
   },
+  autoral: {
+    label: "Projeto autoral",
+    description: "Projeto idealizado e desenvolvido pelo fundador, do conceito à publicação.",
+  },
+  kentro: {
+    label: "Projeto com a Kentro Sistemas",
+    description:
+      "Projeto desenvolvido pelo fundador com a Kentro Sistemas, onde atua como Analista de Implantação. Dados internos e de clientes não são divulgados.",
+  },
   fundador: {
     label: "Experiência profissional do fundador",
     description:
-      "Solução desenvolvida pelo fundador em atuação profissional anterior à SSNEX. Clientes e dados confidenciais não são identificados.",
+      "Solução desenvolvida pelo fundador em sua atuação profissional como Analista de Implantação. Clientes e dados confidenciais não são identificados.",
   },
   demonstracao: {
     label: "Demonstração",
@@ -510,8 +563,88 @@ export const projectKinds: Record<ProjectKind, { label: string; description: str
 export const projects: { headline: string; intro: string; items: CaseStudy[] } = {
   headline: "Soluções que já funcionam na prática",
   intro:
-    "Veja como automação e integração tiram o trabalho manual das mãos da equipe e deixam a operação mais ágil, em empresas com desafios parecidos com os seus.",
+    "Veja como automação, integração e plataformas web tiram o trabalho manual das mãos da equipe e deixam a operação mais ágil, em empresas com desafios parecidos com os seus.",
   items: [
+    {
+      kind: "kentro",
+      slug: "kentro-academy",
+      area: "produto",
+      title: "Reestruturação do Kentro Academy",
+      service: "sites",
+      featured: true,
+      benefit:
+        "Clientes aprendendo no próprio ritmo, com um caminho claro para cada função, e a equipe publicando conteúdo novo sem depender de desenvolvimento.",
+      flow: ["Conteúdo espalhado", "Nova área de membros", "Clientes capacitados"],
+      summary:
+        "A área onde os clientes da Kentro aprendem a usar o sistema de atendimento foi refeita do zero, organizada por função e fácil de manter.",
+      problem:
+        "Os cursos tinham crescido sem organização: aulas repetidas em mais de um curso, conteúdo faltando, nomes que não correspondiam ao que era ensinado e nenhum caminho claro para quem chegava. Cada cliente precisava descobrir sozinho por onde começar, e as dúvidas voltavam para a equipe de implantação e suporte.",
+      solution:
+        "Mapeamos todo o conteúdo existente, eliminamos repetições, identificamos as lacunas e reorganizamos tudo em trilhas por função, do atendente à gestão e às integrações. Construímos uma nova área de membros com acompanhamento de progresso, avaliações, certificado e um painel para a equipe publicar conteúdo sem mexer em código.",
+      stepsOrdered: true,
+      steps: [
+        "Levantamento do conteúdo atual, com repetições e lacunas identificadas",
+        "Trilhas de aprendizado organizadas por função de quem usa o sistema",
+        "Progresso por aula, avaliação ao fim de cada módulo e certificado de conclusão",
+        "Dúvidas dos alunos respondidas pela equipe dentro da própria plataforma",
+        "Painel para a equipe publicar e atualizar aulas sem depender de desenvolvimento",
+      ],
+      metrics: [],
+      metricsVerified: false,
+    },
+    {
+      kind: "kentro",
+      slug: "clinfy",
+      area: "produto",
+      title: "ClinFy: o atendimento da clínica sem sair da conversa",
+      service: "integracao",
+      featured: true,
+      benefit:
+        "Paciente atendido mais rápido, recepção sem trocar de tela e gestão da clínica enxergando o que a equipe fez.",
+      flow: ["Conversa com o paciente", "ClinFy", "Sistema da clínica"],
+      summary:
+        "Uma extensão que fica ao lado da conversa com o paciente e conecta o atendimento ao sistema de gestão da clínica.",
+      problem:
+        "O paciente chama no WhatsApp e o atendente precisa sair da conversa, abrir o sistema da clínica, procurar a agenda, voltar e copiar o horário. Cada troca de tela é um paciente esperando e uma chance de errar, e a gestão não tinha como acompanhar o que a recepção fazia.",
+      solution:
+        "Desenvolvemos com a Kentro Sistemas o ClinFy, uma extensão que fica ao lado de cada conversa e grava direto no sistema da clínica. O atendente encontra o paciente, vê a agenda e marca a consulta sem sair do atendimento, e a gestão ganha um painel com o que acontece na recepção.",
+      steps: [
+        "Paciente encontrado na hora, sem sair da conversa",
+        "Agenda dos profissionais e horários livres à vista",
+        "Consultas marcadas, remarcadas e canceladas direto no sistema da clínica",
+        "Confirmação de véspera enviada ao paciente pelo WhatsApp",
+        "Tempo de espera acompanhado, da chegada ao fim da consulta",
+        "Painel para a gestão com confirmações, atividade da equipe e cobranças",
+      ],
+      metrics: [],
+      metricsVerified: false,
+    },
+    {
+      kind: "autoral",
+      slug: "site-ssnex",
+      area: "produto",
+      title: "SSNEX: o site que apresenta a consultoria",
+      service: "sites",
+      benefit:
+        "Quem visita entende em poucos segundos o que a SSNEX resolve e tem um caminho curto até a conversa, sem números, clientes ou promessas inventados.",
+      flow: ["Visitante", "Site da SSNEX", "Diagnóstico gratuito"],
+      summary:
+        "Idealização da SSNEX e criação do site que apresenta a proposta e transforma visitas em conversas.",
+      problem:
+        "Pequenas e médias empresas sentem a dor de processos manuais e sistemas desconectados, mas nem sempre sabem que existe solução ou por onde começar. A proposta precisava ser explicada em linguagem de negócio, sem jargão, e levar o visitante até o contato.",
+      solution:
+        "Idealizamos a SSNEX e construímos o site do zero: mensagem organizada em problema, solução e benefício, serviços explicados com o que entregam e o que fica fora, exemplos de projetos e um diagnóstico gratuito com formulário guiado e contato direto pelo WhatsApp.",
+      steps: [
+        "Mensagem em linguagem de negócio, do problema ao benefício",
+        "Serviços explicados com entregas e limites do escopo",
+        "Projetos contados como desafio, solução e resultado",
+        "Diagnóstico gratuito com formulário guiado e WhatsApp",
+        "Cena 3D interativa e animações que acompanham a leitura",
+        "Acessibilidade, desempenho, SEO, segurança e aviso de privacidade alinhado à LGPD",
+      ],
+      metrics: [],
+      metricsVerified: false,
+    },
     {
       kind: "fundador",
       slug: "disparo-boletos",
@@ -525,7 +658,7 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       summary:
         "O financeiro deixou de enviar boleto por boleto. As cobranças chegam ao cliente no canal que ele mais usa.",
       problem:
-        "O financeiro enviava cada boleto à mão pelo WhatsApp. Com centenas de cobranças por mês, o envio atrasava, tomava horas da equipe e qualquer erro de digitação virava retrabalho.",
+        "O financeiro enviava cada boleto à mão pelo WhatsApp. Com o volume de cobranças do mês, o envio atrasava, tomava horas da equipe e qualquer erro de digitação virava retrabalho.",
       solution:
         "Criamos uma rotina de cobrança que trabalha sozinha: todos os dias, em horários definidos, ela reúne as cobranças do sistema financeiro, prepara a mensagem com o boleto e entrega ao cliente pelo WhatsApp.",
       steps: [
@@ -534,10 +667,7 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
         "Registra cada envio, para o financeiro acompanhar o que foi entregue",
         "Funciona todos os dias, em horários definidos, sem ninguém precisar lembrar",
       ],
-      metrics: [
-        { value: "450–600", label: "cobranças por mês" },
-        { value: "2", label: "execuções diárias" },
-      ],
+      metrics: [],
       metricsVerified: false,
     },
     {
@@ -546,7 +676,6 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       area: "automacao",
       title: "Régua de cobrança inteligente",
       service: "automacao",
-      featured: true,
       benefit:
         "Cobrança organizada e profissional, sem mensagens duplicadas e sem constranger quem já pagou.",
       flow: ["Sistema financeiro", "Régua SSNEX", "WhatsApp do cliente"],
@@ -564,7 +693,7 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
         "Evita mensagens repetidas e não cobra quem já pagou",
         "Guarda o histórico de cada contato realizado",
       ],
-      metrics: [{ value: "5", label: "etapas coordenadas" }],
+      metrics: [],
       metricsVerified: false,
     },
     {
@@ -573,7 +702,6 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       area: "integracao",
       title: "Vendas do CRM direto no ERP",
       service: "integracao",
-      featured: true,
       benefit:
         "Faturamento mais ágil, fim do recadastro e comercial e financeiro trabalhando com os mesmos dados.",
       flow: ["CRM", "Integração SSNEX", "ERP"],
@@ -646,7 +774,7 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       flow: ["Anúncios", "Integração SSNEX", "CRM"],
       summary: "Quem preenche o formulário do anúncio aparece para o comercial na mesma hora.",
       problem:
-        "Os leads das campanhas no Facebook e no Instagram chegavam ao comercial com atraso, em planilhas exportadas, e esfriavam antes do primeiro contato.",
+        "Os leads das campanhas nas redes sociais chegavam ao comercial com atraso, em planilhas exportadas, e esfriavam antes do primeiro contato.",
       solution:
         "Integramos os formulários dos anúncios ao CRM: cada contato entra no funil em tempo real, com a campanha de origem identificada e pronto para o vendedor agir.",
       steps: [
@@ -732,7 +860,7 @@ export const about = {
   founderTitle: "Quem está por trás da SSNEX",
   founderParagraphs: [
     "A SSNEX foi fundada por Samuel Silva Santos. A trajetória começou na operação de atendimento ao cliente, vendo de perto o efeito de sistemas que não se comunicam: cliente esperando, informação digitada duas vezes, fila que não anda.",
-    "Depois veio a tecnologia: implantação de plataformas de atendimento omnichannel e desenvolvimento de integrações entre ERPs, CRMs, meios de pagamento e WhatsApp, como Analista de Implantação.",
+    "Depois veio a tecnologia: como Analista de Implantação na Kentro Sistemas, implantação de plataformas de atendimento omnichannel e desenvolvimento de integrações entre ERPs, CRMs, meios de pagamento e WhatsApp. Com a Kentro, também reestruturou o Kentro Academy e desenvolveu o ClinFy, que conecta o atendimento ao sistema das clínicas.",
     "Essa combinação de operação e tecnologia define o jeito SSNEX de trabalhar: antes de escolher a ferramenta, entender quem usa o processo no dia a dia e o que acontece quando algo falha.",
   ],
   /** Foto opcional em `public/` (ex.: "/samuel.webp", 600×600). `null` oculta. */
@@ -758,8 +886,8 @@ export const integrations: { title: string; intro: string; groups: TechGroup[] }
     },
     {
       name: "Desenvolvimento",
-      purpose: "Scripts e ajustes sob medida",
-      items: ["Python", "Node.js", "Git"],
+      purpose: "Sites, sistemas web e scripts sob medida",
+      items: ["Next.js", "React", "TypeScript", "Python", "Node.js", "Git"],
     },
     {
       name: "Sistemas de negócio",
@@ -775,7 +903,7 @@ export const experience = {
     {
       company: "AeC Contact Center",
       role: "Operação de atendimento",
-      period: "2 anos", // TODO: troque por datas, ex.: "2022 – 2024"
+      period: "Início da trajetória",
       current: false,
       text: "Atendimento ao cliente na linha de frente. Aprendi como filas, scripts e sistemas afetam o tempo de resposta e a experiência de quem está do outro lado.",
     },
@@ -784,7 +912,7 @@ export const experience = {
       role: "Analista de Implantação",
       period: "dez 2024 – atual",
       current: true,
-      text: "Implantação da plataforma omnichannel (WhatsApp, chat e e-mail) e desenvolvimento de integrações com ERPs, CRMs, meios de pagamento e ferramentas de dados.",
+      text: "Implantação da plataforma omnichannel (WhatsApp, chat e e-mail) e desenvolvimento de integrações com ERPs, CRMs, meios de pagamento e ferramentas de dados. Projetos com a Kentro: reestruturação do Kentro Academy e desenvolvimento do ClinFy, extensão que conecta o atendimento ao sistema das clínicas.",
     },
   ],
   educationTitle: "Formação",
@@ -814,7 +942,7 @@ export const servicesPage = {
   },
   complementaryTitle: "Serviços complementares",
   complementaryIntro:
-    "Entram quando agregam valor ao processo, sozinhos ou junto com automação e integração.",
+    "Entram quando agregam valor ao processo, sozinhos ou junto com os serviços principais.",
   hiring: {
     title: "Como funciona a contratação",
     items: [
@@ -843,6 +971,11 @@ export const servicesPage = {
           "Quando faz sentido, os fluxos registram as execuções e permitem reprocessar o que falhou. O suporte depois da entrega, se contratado, segue as condições combinadas.",
       },
       {
+        question: "Vocês também criam sites?",
+        answer:
+          "Sim. Criamos sites institucionais, páginas de venda, áreas de membros e sistemas web, já ligados aos sistemas que a empresa usa, como CRM e WhatsApp. O formato e o escopo são definidos no diagnóstico.",
+      },
+      {
         question: "Como é definido o valor de um projeto?",
         answer:
           "Depois de entender o problema, enviamos uma proposta com escopo, prazo e investimento. O valor depende da complexidade e dos sistemas envolvidos.",
@@ -858,6 +991,7 @@ export const servicesPage = {
 export const serviceOptions = [
   "Automação de processos",
   "Integração de sistemas",
+  "Criação de site ou sistema web",
   "Soluções com inteligência artificial",
   "Consultoria e suporte tecnológico",
   "Ainda preciso entender a melhor solução",
@@ -866,13 +1000,14 @@ export const serviceOptions = [
 export const contactPage = {
   headline: "Vamos conversar sobre o que sua empresa precisa melhorar?",
   intro:
-    "Conte um pouco sobre sua operação e o desafio que deseja resolver. Vamos entender o contexto e avaliar os próximos passos.",
-  firstTalkTitle: "O que a primeira conversa esclarece",
+    "Conte um pouco sobre sua operação e o desafio que deseja resolver. O diagnóstico é gratuito: entendemos o contexto e avaliamos os próximos passos, sem compromisso.",
+  firstTalkTitle: "O que o diagnóstico gratuito esclarece",
   firstTalk: [
     "Como o processo funciona hoje e onde ele trava.",
     "Quais sistemas estão envolvidos.",
     "Se a solução é tecnicamente viável.",
     "Quais seriam os próximos passos.",
+    "Sem custo e sem compromisso de contratação.",
   ],
   nextStepsTitle: "Como funciona o primeiro contato",
   nextSteps: [
@@ -916,7 +1051,7 @@ export const contactPage = {
 
 export const privacy = {
   headline: "Aviso de Privacidade",
-  updatedAt: "9 de outubro de 2026",
+  updatedAt: "1º de dezembro de 2026",
   /** Mantenha alinhado com o que o site realmente faz. Revisão por profissional de privacidade é recomendada. */
   sections: [
     {
@@ -930,7 +1065,7 @@ export const privacy = {
       paragraphs: [
         "Formulário de contato: nome, empresa (opcional), e-mail profissional, WhatsApp ou telefone (opcional), o serviço de interesse e a mensagem. Esses dados servem apenas para responder ao seu contato e, se fizer sentido, preparar uma proposta. A base legal é o seu consentimento, dado ao marcar a caixa no formulário.",
         "Contato direto: se você escrever por e-mail ou WhatsApp, recebemos as informações que você enviar por esses canais, com a mesma finalidade.",
-        "Uso do site: a hospedagem registra dados técnicos de acesso (como endereço IP, navegador e páginas acessadas) para segurança e funcionamento. Também coletamos métricas agregadas de visitas e de desempenho, e eventos de uso (como o início e o envio do formulário e cliques em botões de contato), sem identificar você.",
+        "Uso do site: a hospedagem registra dados técnicos de acesso (como endereço IP, navegador e páginas acessadas) para segurança e funcionamento. Também coletamos métricas agregadas de visitas e de desempenho, e eventos de uso (como o início e o envio do formulário e cliques em botões de contato), sem identificar você pelo nome ou pelo e-mail.",
         "Não pedimos dados sensíveis. Por favor, não os envie pela mensagem.",
       ],
     },
@@ -938,9 +1073,9 @@ export const privacy = {
       title: "Serviços de terceiros",
       paragraphs: [
         "Hospedagem, métricas de visitas (Vercel Web Analytics) e de desempenho (Vercel Speed Insights): Vercel Inc.",
-        "Recebimento do formulário, quando ativo: Formspree, que entrega a mensagem por e-mail. As mensagens chegam à caixa de e-mail do responsável.",
+        "Recebimento do formulário, quando ativo: Formspree, que guarda uma cópia da mensagem no próprio painel e a entrega por e-mail ao responsável.",
         "WhatsApp, LinkedIn e Instagram: só quando você clica nos links para esses serviços, que têm políticas próprias.",
-        "Alguns desses fornecedores processam dados fora do Brasil, especialmente nos Estados Unidos. Não vendemos nem cedemos seus dados para fins de marketing.",
+        "Alguns desses fornecedores processam dados fora do Brasil, especialmente nos Estados Unidos. Essa transferência internacional ocorre com base no seu consentimento, para a finalidade de responder ao contato (art. 33 da LGPD). Não vendemos nem cedemos seus dados para fins de marketing.",
       ],
     },
     {
@@ -953,13 +1088,13 @@ export const privacy = {
     {
       title: "Por quanto tempo guardamos",
       paragraphs: [
-        "As mensagens de contato são mantidas pelo tempo necessário para tratar a solicitação e uma eventual proposta. Você pode pedir a exclusão a qualquer momento. Os prazos de retenção dos fornecedores seguem as políticas de cada um.",
+        "As mensagens de contato são mantidas pelo tempo necessário para tratar a solicitação e uma eventual proposta, e excluídas em até 12 meses quando não houver proposta em andamento. Você pode pedir a exclusão a qualquer momento. Os prazos de retenção dos fornecedores seguem as políticas de cada um.",
       ],
     },
     {
       title: "Seus direitos",
       paragraphs: [
-        `Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir confirmação de tratamento, acesso, correção, anonimização ou exclusão dos seus dados, informações sobre compartilhamento e a revogação do consentimento. Basta escrever para ${links.email}.`,
+        `Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir confirmação de tratamento, acesso, correção, anonimização ou exclusão dos seus dados, informações sobre compartilhamento e a revogação do consentimento. Basta escrever para ${links.email}. Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).`,
       ],
     },
     {
@@ -983,7 +1118,7 @@ export const footer = {
 export const resume = {
   title: "Currículo",
   summary:
-    "Fundador da SSNEX e Analista de Implantação, com base em atendimento ao cliente. Integra ERPs, CRMs, meios de pagamento e WhatsApp por APIs REST, webhooks, n8n e Make, e implanta atendimento omnichannel do levantamento ao go-live.",
+    "Fundador da SSNEX e Analista de Implantação, com base em atendimento ao cliente. Integra ERPs, CRMs, meios de pagamento e WhatsApp por APIs REST, webhooks, n8n e Make, e implanta atendimento omnichannel do levantamento à entrada em produção.",
   sections: {
     experience: "Experiência",
     projects: "Projetos selecionados",
