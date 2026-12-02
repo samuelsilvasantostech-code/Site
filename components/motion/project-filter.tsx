@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 import { Flip } from "gsap/Flip";
 
-import { gsap, MOTION_REDUCED, ScrollTrigger } from "./gsap";
+import { gsap, ScrollTrigger } from "./gsap";
 
 /* Flip só é usado aqui: registrado neste módulo, fica fora das outras páginas. */
 gsap.registerPlugin(Flip);
@@ -19,7 +19,7 @@ const spanFor = (i: number) => (i % 4 === 0 || i % 4 === 3 ? "7" : "5");
 /**
  * Filtros da grade de projetos. Os cards (filhos, com `data-area`) ficam todos
  * no HTML; o filtro esconde os de outras áreas e a grade se reorganiza com
- * uma transição de layout (GSAP Flip). Sem animação com "reduzir movimento".
+ * uma transição de layout (GSAP Flip).
  */
 export function ProjectFilter({
   options,
@@ -49,7 +49,6 @@ export function ProjectFilter({
     setFilter(value);
     setCount(visible);
 
-    if (window.matchMedia(MOTION_REDUCED).matches) return ScrollTrigger.refresh();
     Flip.from(state, {
       duration: 0.7,
       ease: "power3.inOut",
@@ -89,7 +88,7 @@ export function ProjectFilter({
         ))}
       </div>
       <p aria-live="polite" className="sr-only">
-        {count !== null && `${count} projetos exibidos.`}
+        {count !== null && `${count} ${count === 1 ? "projeto exibido" : "projetos exibidos"}.`}
       </p>
       <ul ref={grid} className="project-grid">
         {children}

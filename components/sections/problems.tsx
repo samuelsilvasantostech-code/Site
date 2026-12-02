@@ -7,10 +7,10 @@ import { problems } from "@/content/data";
 const total = String(problems.cards.length).padStart(2, "0");
 
 /**
- * Os quatro problemas, um por tela. No desktop (com movimento), a seção fica
+ * Os quatro problemas, um por tela. No desktop, a seção fica
  * fixa enquanto a rolagem acende cada frase palavra por palavra e mostra o
- * caminho para a solução; um contador marca a posição. No celular, com
- * "reduzir movimento" ou sem JavaScript, é uma lista simples.
+ * caminho para a solução; um contador marca a posição. No celular ou sem
+ * JavaScript, é uma lista simples.
  */
 export function Problems() {
   return (

@@ -3,9 +3,8 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
+import { useIdle } from "@/components/motion/use-idle";
 import { cn } from "@/lib/utils";
-
-import { useReducedMotion } from "@/components/motion/use-reduced-motion";
 
 /* A cena 3D (three.js) só é baixada no navegador, depois do resto da página. */
 const HeroScene = dynamic(() => import("./hero-scene"), { ssr: false });
@@ -67,26 +66,35 @@ function useCanRender3D() {
   return useSyncExternalStore(subscribeNoop, detectCapable, () => false);
 }
 
-/** `true` depois do primeiro paint, quando o navegador fica ocioso. */
-function useIdle() {
-  const [idle, setIdle] = useState(false);
-  useEffect(() => {
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(() => setIdle(true), { timeout: 1500 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const id = setTimeout(() => setIdle(true), 300);
-    return () => clearTimeout(id);
-  }, []);
-  return idle;
+/**
+ * Aparelho fraco (até 4 núcleos ou até 4 GB de memória): a cena roda na versão
+ * leve e limitada a ~30 quadros por segundo. `deviceMemory` só existe no Chromium.
+ */
+function detectWeak() {
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  const cores = nav.hardwareConcurrency ?? 8;
+  const memory = nav.deviceMemory ?? 8;
+  return cores <= 4 || memory <= 4;
 }
+
+function useWeakDevice() {
+  return useSyncExternalStore(subscribeNoop, detectWeak, () => false);
+}
+
+/**
+ * Margem do "perto da tela": a cena monta dentro dela e é desmontada (libera o
+ * contexto WebGL e a memória da GPU) quando passa um tempo fora dela. Assim o
+ * hero e o fechamento quase nunca têm dois contextos WebGL vivos ao mesmo tempo.
+ */
+const NEAR_MARGIN = "100% 0px";
+/** Espera antes de desmontar, para não recriar a cena ao rolar para lá e para cá. */
+const UNMOUNT_DELAY = 2500;
 
 /**
  * Visual do hero, em tela cheia: mostra a ilustração estática (`fallback`) de
  * imediato e a troca pela cena 3D quando ela fica pronta, com um leve zoom de
- * entrada. O three.js só é baixado depois do primeiro paint, com o navegador
- * ocioso. Sem WebGL, com WebGL emulado na CPU, com economia de dados, com
- * "reduzir movimento" ou se a máquina não sustentar a cena, fica a ilustração.
+ * entrada. O three.js só é baixado depois do `load`, com o navegador ocioso. Sem WebGL, com WebGL emulado na CPU, com economia de dados ou se a
+ * máquina não sustentar a cena, fica a ilustração.
  */
 export function HeroVisual({
   fallback,
@@ -97,22 +105,44 @@ export function HeroVisual({
 }) {
   const webgl = useCanRender3D();
   const wide = useWide();
-  const reduceMotion = useReducedMotion();
-  const idle = useIdle();
+  const weak = useWeakDevice();
+  // three.js só começa a baixar depois do `load`, com o navegador ocioso:
+  // não disputa banda nem CPU com o carregamento e a primeira interação.
+  const idle = useIdle({ afterLoad: true, timeout: 4500 });
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  // O fechamento só carrega a cena quando chega perto da tela.
+  // A cena só existe perto da tela: o fechamento monta ao se aproximar e o
+  // hero desmonta quando fica bem para trás.
   const root = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(variant === "hero");
   useEffect(() => {
-    if (near || !root.current) return;
-    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), {
-      rootMargin: "600px 0px",
-    });
-    observer.observe(root.current);
-    return () => observer.disconnect();
-  }, [near]);
-  const show3D = webgl && !reduceMotion && !failed && idle && near;
+    const el = root.current;
+    if (!el) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        clearTimeout(timer);
+        if (entry.isIntersecting) {
+          setNear(true);
+          return;
+        }
+        timer = setTimeout(() => {
+          setNear(false);
+          // Ao voltar, a ilustração reaparece até a cena estar pronta de novo.
+          setReady(false);
+        }, UNMOUNT_DELAY);
+      },
+      { rootMargin: NEAR_MARGIN },
+    );
+    observer.observe(el);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, []);
+  const show3D = webgl && !failed && idle && near;
+  // Celular fraco: versão leve a ~30 fps. A cena continua aparecendo.
+  const lowPower = weak && !wide;
 
   return (
     <div ref={root} aria-hidden="true" className="absolute inset-0">
@@ -133,7 +163,8 @@ export function HeroVisual({
         >
           <HeroScene
             variant={variant}
-            quality={wide ? "high" : "low"}
+            quality={wide && !lowPower ? "high" : "low"}
+            lowPower={lowPower}
             onReady={() => setReady(true)}
             onFallback={() => setFailed(true)}
           />

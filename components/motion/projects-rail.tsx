@@ -4,14 +4,14 @@ import { useRef, type ReactNode } from "react";
 
 import { flowTimeline } from "./flow";
 import { lenis } from "./smooth-scroll";
-import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "./gsap";
+import { gsap, ScrollTrigger, useGSAP } from "./gsap";
 
 /**
- * Trilho horizontal dos projetos. No desktop (com movimento), a seção fica
+ * Trilho horizontal dos projetos. No desktop, a seção fica
  * fixa e a rolagem vertical move os painéis para o lado; o diagrama de cada
  * projeto acende conforme o painel chega ao centro. Se o foco do teclado cair
- * num painel fora da tela, a rolagem vai até ele. No celular e com "reduzir
- * movimento", é um carrossel nativo com encaixe (o CSS cuida disso).
+ * num painel fora da tela, a rolagem vai até ele. No celular, é um carrossel
+ * nativo com encaixe (o CSS cuida disso).
  */
 export function ProjectsRail({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -20,13 +20,15 @@ export function ProjectsRail({ children }: { children: ReactNode }) {
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add(`${MOTION_OK} and (min-width: 1024px)`, () => {
+      mm.add("(min-width: 1024px)", () => {
         const rail = root.current;
         const track = rail?.querySelector<HTMLElement>("[data-rail-track]");
         if (!rail || !track) return;
         rail.dataset.pinned = "true";
 
-        const distance = () => track.scrollWidth - window.innerWidth;
+        // Largura visível sem a barra de rolagem (innerWidth a inclui e o último
+        // painel pararia alguns pixels antes do fim).
+        const distance = () => track.scrollWidth - document.documentElement.clientWidth;
         const move = gsap.to(track, { x: () => -distance(), ease: "none" });
         const trigger = ScrollTrigger.create({
           trigger: rail,
@@ -72,7 +74,7 @@ export function ProjectsRail({ children }: { children: ReactNode }) {
       });
 
       // Carrossel (celular): cada diagrama acende ao entrar na tela.
-      mm.add(`${MOTION_OK} and (max-width: 1023px)`, () => {
+      mm.add("(max-width: 1023px)", () => {
         const triggers = gsap.utils
           .toArray<HTMLElement>("[data-flow]", root.current)
           .map((figure) => {

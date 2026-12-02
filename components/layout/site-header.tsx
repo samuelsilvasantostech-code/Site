@@ -27,6 +27,9 @@ const HIDE_AFTER = 160;
 export function SiteHeader() {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const scrolledRef = useRef(false);
+  const hiddenRef = useRef(false);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -52,15 +55,27 @@ export function SiteHeader() {
 
   useEffect(() => {
     let last = window.scrollY;
+    // Só chama setState quando o valor muda (o scroll dispara a cada frame).
+    const update = (nextScrolled: boolean, nextHidden: boolean) => {
+      if (scrolledRef.current !== nextScrolled) {
+        scrolledRef.current = nextScrolled;
+        setScrolled(nextScrolled);
+      }
+      if (hiddenRef.current !== nextHidden) {
+        hiddenRef.current = nextHidden;
+        setHidden(nextHidden);
+      }
+    };
     const onScroll = () => {
       const y = window.scrollY;
       const delta = y - last;
       last = y;
-      setScrolled(y > 8);
+      const nextScrolled = y > 8;
       // Não esconde com o foco dentro do header (navegação por teclado).
-      if (headerRef.current?.contains(document.activeElement)) return setHidden(false);
-      if (y < HIDE_AFTER || delta < -4) setHidden(false);
-      else if (delta > 4) setHidden(true);
+      if (headerRef.current?.contains(document.activeElement)) return update(nextScrolled, false);
+      if (y < HIDE_AFTER || delta < -4) update(nextScrolled, false);
+      else if (delta > 4) update(nextScrolled, true);
+      else update(nextScrolled, hiddenRef.current);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -72,13 +87,20 @@ export function SiteHeader() {
     if (!open) return;
     lenis?.stop();
     document.documentElement.style.overflow = "hidden";
+    // O resto da página fica inerte: o foco não escapa do menu aberto.
+    const background = document.querySelectorAll<HTMLElement>("main, footer");
+    background.forEach((el) => (el.inert = true));
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => {
       lenis?.start();
       document.documentElement.style.overflow = "";
+      background.forEach((el) => (el.inert = false));
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -93,12 +115,18 @@ export function SiteHeader() {
         onFocus={() => setHidden(false)}
         className={cn(
           "fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color] duration-500 ease-brand",
-          scrolled || open
-            ? "border-line bg-background/60 backdrop-blur-[20px] backdrop-saturate-150"
-            : "border-transparent bg-transparent",
+          scrolled || open ? "border-line" : "border-transparent",
           hidden && !open && "-translate-y-full",
         )}
       >
+        {/* O blur fica num filho: backdrop-filter no <header> viraria o bloco de contenção do <nav> fixo do menu mobile. */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-0 -z-10 bg-background/60 backdrop-blur-[20px] backdrop-saturate-150 transition-opacity duration-500 ease-brand",
+            scrolled || open ? "opacity-100" : "opacity-0",
+          )}
+        />
         <div className="container-site flex h-(--header-h) items-center gap-6">
           <Brand />
 
@@ -147,7 +175,8 @@ export function SiteHeader() {
               type="button"
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              ref={menuButtonRef}
+              className="max-md:size-11 md:hidden"
               aria-expanded={open}
               aria-controls="site-nav"
               aria-label={open ? ui.closeMenu : ui.openMenu}

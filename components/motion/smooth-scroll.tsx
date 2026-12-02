@@ -4,9 +4,9 @@ import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-import { gsap, MOTION_REDUCED, ScrollTrigger } from "./gsap";
+import { gsap, ScrollTrigger } from "./gsap";
 
-/** Instância ativa (ou `null` com movimento reduzido). */
+/** Instância ativa (`null` antes de montar). */
 export let lenis: Lenis | null = null;
 
 /**
@@ -29,15 +29,12 @@ function findHash(hash: string) {
 /**
  * Rolagem com inércia (Lenis) sincronizada com o ScrollTrigger: um único
  * relógio (o ticker do GSAP) move a página e as animações ligadas à rolagem.
- * No toque a rolagem continua nativa (padrão do Lenis) e, com "reduzir
- * movimento", o Lenis nem é criado.
+ * No toque a rolagem continua nativa (padrão do Lenis).
  */
 export function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia(MOTION_REDUCED).matches) return;
-
     const instance = new Lenis({
       lerp: 0.14,
       autoRaf: false,
@@ -52,9 +49,18 @@ export function SmoothScroll() {
 
     // Links para âncoras desta página: rolagem suave até o ponto certo.
     const onClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey) return;
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
       const link = (event.target as Element | null)?.closest?.("a[href*='#']");
       if (!(link instanceof HTMLAnchorElement)) return;
+      if ((link.target && link.target !== "_self") || link.hasAttribute("download")) return;
       const url = new URL(link.href);
       if (url.pathname !== window.location.pathname || !url.hash) return;
       const target = findHash(url.hash);

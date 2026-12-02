@@ -362,7 +362,7 @@ export function ContactForm() {
           />
 
           {/* Honeypot anti-spam: fora da tela e fora da ordem de tabulação. */}
-          <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
+          <div inert className="absolute -left-[9999px] size-px overflow-hidden">
             <label htmlFor="contact-website">Não preencha este campo</label>
             <input
               id="contact-website"

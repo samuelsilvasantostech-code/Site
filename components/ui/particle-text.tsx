@@ -2,14 +2,12 @@
 
 import { useEffect, useRef } from "react";
 
-import { MOTION_REDUCED } from "@/components/motion/gsap";
-
 type Particle = { x: number; y: number; tx: number; ty: number; sx: number; sy: number };
 
 /**
  * Partículas soltas que se organizam formando um texto (IA aplicada: dados
  * dispersos ganhando forma), depois se soltam de novo, em ciclo. Canvas 2D,
- * só anima na tela; com "reduzir movimento" o texto aparece já formado.
+ * só anima enquanto está na tela.
  */
 export function ParticleText({ text }: { text: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -98,13 +96,6 @@ export function ParticleText({ text }: { text: string }) {
     void document.fonts.ready.then(() => {
       if (!disposed) setup();
     });
-    if (window.matchMedia(MOTION_REDUCED).matches) {
-      void document.fonts.ready.then(() => {
-        start = performance.now() - 3600; // ponto do ciclo com o texto formado
-        draw(performance.now());
-      });
-      return;
-    }
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !running) {

@@ -6,7 +6,6 @@ import { gsap, ScrollTrigger, useGSAP } from "./gsap";
 
 /**
  * Troca o número grande fixo conforme cada passo cruza o meio da tela.
- * Funciona também com "reduzir movimento" (a troca é instantânea, sem animação).
  */
 export function ProcessSteps({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);

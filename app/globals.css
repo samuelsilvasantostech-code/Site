@@ -25,10 +25,12 @@
   --line: rgb(10 10 11 / 0.09);
   --line-strong: rgb(10 10 11 / 0.16);
   --text: #0a0a0b;
-  --muted: #6e6e73;
+  --muted: #636368;
   /* Links: azul mais escuro para contraste AA sobre o fundo claro. */
   --accent: #1f55e0;
   --data: #00a08c;
+  /* Versão da cor de dado para TEXTO: AA sobre fundo claro. */
+  --data-text: #007a6b;
   --cta: #2a62f0;
   --cta-hover: #1f55e0;
   --cta-ink: #ffffff;
@@ -51,6 +53,7 @@
   /* Links: azul mais claro para contraste AA sobre o fundo escuro. */
   --accent: #6e9bff;
   --data: #00e0c6;
+  --data-text: #00e0c6;
   --cta: #2a62f0;
   --cta-hover: #1f55e0;
   --cta-ink: #ffffff;
@@ -131,6 +134,7 @@
   --color-line-strong: var(--line-strong);
   --color-link: var(--accent);
   --color-data: var(--data);
+  --color-data-text: var(--data-text);
   --color-cta-hover: var(--cta-hover);
   --color-grad-from: var(--grad-from);
   --color-grad-to: var(--grad-to);
@@ -402,7 +406,6 @@
   :focus-visible {
     outline: 2px solid var(--data);
     outline-offset: 4px;
-    border-radius: 6px;
   }
 
   main:focus {
@@ -1112,7 +1115,7 @@
     transform: translateY(-0.6rem) scale(0.78);
   }
   .field:has(.field-input:focus) .field-label {
-    color: var(--data);
+    color: var(--data-text);
   }
   /* No texto longo, o exemplo só aparece com o campo em foco. */
   .field-area .field-input::placeholder {

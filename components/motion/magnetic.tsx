@@ -4,11 +4,11 @@ import { useRef, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { gsap, MOTION_OK, useGSAP } from "./gsap";
+import { gsap, useGSAP } from "./gsap";
 
 /**
  * Atração discreta na direção do mouse (no máximo `max` px) e retorno suave
- * ao sair. Só com mouse e sem "reduzir movimento"; no toque não faz nada.
+ * ao sair. Só com mouse; no toque não faz nada.
  */
 export function Magnetic({
   children,
@@ -26,7 +26,7 @@ export function Magnetic({
       const el = ref.current;
       if (!el) return;
       const mm = gsap.matchMedia();
-      mm.add(`${MOTION_OK} and (hover: hover) and (pointer: fine)`, () => {
+      mm.add("(hover: hover) and (pointer: fine)", () => {
         const x = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3" });
         const y = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3" });
         const onMove = (event: PointerEvent) => {

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 /**
  * Superfície com "spotlight": um brilho suave segue o mouse por dentro e a
  * borda acende no ponto mais próximo do cursor, como um sinal chegando.
- * Só reage a mouse; no toque e com "reduzir movimento" fica a borda estática.
+ * Só reage a mouse; no toque fica a borda estática.
  * Os valores vão em variáveis CSS, sem re-renderizar o React.
  */
 export function Spotlight({ className, children, ...props }: ComponentPropsWithoutRef<"div">) {

@@ -44,17 +44,14 @@ export function Hero() {
           <span className="text-link">{brand.tagline.highlight}</span>
         </p>
 
-        <h1
-          id="hero-title"
-          className="mt-6 max-w-[13ch] text-hero md:max-w-[min(62%,50rem)]"
-          aria-label={hero.headline}
-        >
+        <h1 id="hero-title" className="mt-6 max-w-[13ch] text-hero md:max-w-[min(62%,50rem)]">
+          <span className="sr-only">{hero.headline}</span>
           {/* Cada palavra sobe de trás de uma máscara, em cascata. */}
           {words.map((word, i) => (
             <Fragment key={`${word}-${i}`}>
               {i > 0 && " "}
               <span aria-hidden="true" className="word-mask">
-                <span className="word-rise" style={{ animationDelay: `${120 + i * 45}ms` }}>
+                <span className="word-rise" style={{ animationDelay: `${i * 40}ms` }}>
                   {word}
                 </span>
               </span>
@@ -64,14 +61,14 @@ export function Hero() {
 
         <p
           className={`${enter} mt-8 max-w-xl text-lead text-pretty text-muted-foreground`}
-          style={{ animationDelay: `${200 + words.length * 45}ms` }}
+          style={{ animationDelay: `${120 + Math.min(words.length, 6) * 30}ms` }}
         >
           {hero.description}
         </p>
 
         <div
           className={`${enter} pointer-events-auto mt-10 flex flex-wrap items-center gap-3 self-start`}
-          style={{ animationDelay: `${320 + words.length * 45}ms` }}
+          style={{ animationDelay: `${220 + Math.min(words.length, 6) * 30}ms` }}
         >
           <PrimaryCta size="xl" magnetic />
           <Button
