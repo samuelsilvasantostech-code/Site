@@ -215,10 +215,10 @@ export const ui = {
 /* ================================================================== */
 
 export const hero = {
-  headline: "Seus sistemas conversando. Sua equipe livre do retrabalho.",
+  headline: `${brand.name}. Tecnologia para a rotina da sua empresa rodar sozinha.`,
   description:
-    "Pedido digitado duas vezes, boleto enviado um por um, cliente esperando resposta no WhatsApp. A SSNEX conecta seus sistemas e automatiza essa rotina.",
-  secondaryCta: { label: "Ver o que a SSNEX resolve", href: "/servicos" },
+    "Automação de processos, integração de sistemas e criação de sites para pequenas e médias empresas, do diagnóstico gratuito à solução funcionando.",
+  secondaryCta: { label: "Ver serviços", href: "/servicos" },
   /** Rótulos da ilustração de sistemas conectados (decorativa). */
   diagram: {
     hub: brand.name,

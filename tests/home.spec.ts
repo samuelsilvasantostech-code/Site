@@ -6,7 +6,7 @@ test.describe("página inicial", () => {
   test("segue o fluxo problema, solução, evidência, processo e contato", async ({ page }) => {
     await gotoReady(page, "/");
     await expect(
-      page.getByRole("heading", { level: 1, name: /Seus sistemas conversando/ }),
+      page.getByRole("heading", { level: 1, name: /Tecnologia para a rotina da sua empresa/ }),
     ).toBeVisible();
     for (const title of [
       "Isso acontece na sua empresa?",
@@ -35,7 +35,7 @@ test.describe("página inicial", () => {
 
   test("CTA secundário leva à página de serviços", async ({ page }) => {
     await gotoReady(page, "/");
-    await page.getByRole("link", { name: "Ver o que a SSNEX resolve" }).click();
+    await page.getByRole("link", { name: "Ver serviços", exact: true }).click();
     await expect(page).toHaveURL(/\/servicos$/, { timeout: 15_000 });
   });
 
