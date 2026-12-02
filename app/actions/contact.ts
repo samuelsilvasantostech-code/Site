@@ -1,7 +1,20 @@
 "use server";
 
+import { headers } from "next/headers";
+
 import { CONTACT_MIN_FILL_MS } from "@/lib/constants";
+import { createRateLimiter } from "@/lib/rate-limit";
 import { contactSchema, type ContactInput } from "@/lib/schemas/contact";
+
+/** No máximo 5 envios por IP a cada 10 minutos (por instância da função). */
+const allowContact = createRateLimiter({ limit: 5, windowMs: 10 * 60_000 });
+
+async function clientIp() {
+  const list = await headers();
+  return (
+    list.get("x-real-ip") ?? list.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "desconhecido"
+  );
+}
 
 export type ContactResult =
   | { status: "ok" }
@@ -19,6 +32,9 @@ export type ContactResult =
  * pessoa, em vez de fingir que a mensagem foi enviada. Nada é armazenado aqui.
  */
 export async function sendContact(input: unknown): Promise<ContactResult> {
+  // Muitas tentativas do mesmo IP: pede para aguardar (mesma resposta do envio rápido).
+  if (!allowContact(await clientIp())) return { status: "too-fast" };
+
   const parsed = contactSchema.safeParse(input);
 
   if (!parsed.success) {
@@ -54,8 +70,12 @@ export async function sendContact(input: unknown): Promise<ContactResult> {
       }),
       signal: AbortSignal.timeout(10_000),
     });
-    return response.ok ? { status: "ok" } : { status: "error" };
-  } catch {
+    if (response.ok) return { status: "ok" };
+    // Sem dados pessoais no log: só o status, para perceber endpoint revogado ou cota esgotada.
+    console.error(`[contato] Formspree respondeu ${response.status}`);
+    return { status: "error" };
+  } catch (error) {
+    console.error("[contato] falha ao enviar ao Formspree:", (error as Error).name);
     return { status: "error" };
   }
 }
