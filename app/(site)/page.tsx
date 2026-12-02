@@ -5,8 +5,18 @@ import { Problems } from "@/components/sections/problems";
 import { Process } from "@/components/sections/process";
 import { Services } from "@/components/sections/services";
 import { TechMarquee } from "@/components/sections/tech-marquee";
-import { brand, links, seo } from "@/content/data";
+import type { Metadata } from "next";
+
+import { brand, links, profile, seo } from "@/content/data";
 import { SITE_URL } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: seo.title,
+  description: seo.description,
+  path: "/",
+  absoluteTitle: true,
+});
 
 /**
  * Dados estruturados da marca. Só informações reais: sem endereço comercial,
@@ -15,6 +25,7 @@ import { SITE_URL } from "@/lib/constants";
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#org`,
   name: brand.name,
   slogan: `${brand.tagline.lead} ${brand.tagline.highlight}`,
   description: seo.description,
@@ -22,7 +33,8 @@ const organizationJsonLd = {
   logo: `${SITE_URL}/icon.png`,
   image: `${SITE_URL}/opengraph-image`,
   email: `mailto:${links.email}`,
-  telephone: "+55-38-99747-2560",
+  telephone: links.phoneHref.replace("tel:", ""),
+  founder: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: profile.name },
   areaServed: { "@type": "Country", name: "Brasil" },
   knowsAbout: seo.knowsAbout,
   sameAs: [links.linkedin, links.instagram],

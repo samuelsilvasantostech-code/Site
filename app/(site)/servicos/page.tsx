@@ -11,13 +11,15 @@ import { PageIntro } from "@/components/shared/page-intro";
 import { ServiceVisual } from "@/components/ui/service-visuals";
 import { projects, services, servicesPage, ui, type Service } from "@/content/data";
 import { cn } from "@/lib/utils";
-import { canonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Serviços de automação de processos, integração de sistemas e IA",
-  description:
-    "Automação de processos, integração de sistemas e APIs, soluções com inteligência artificial e consultoria em tecnologia para pequenas e médias empresas.",
-  alternates: canonical("/servicos"),
+  ...pageMetadata({
+    title: "Serviços de automação de processos, integração de sistemas e IA",
+    description:
+      "Automação de processos, integração de sistemas e APIs, soluções com inteligência artificial e consultoria em tecnologia para pequenas e médias empresas.",
+    path: "/servicos",
+  }),
 };
 
 /** JSON-LD das perguntas frequentes desta página. */

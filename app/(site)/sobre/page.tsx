@@ -5,25 +5,28 @@ import { Differentiators } from "@/components/sections/differentiators";
 import { FinalCta } from "@/components/sections/final-cta";
 import { Integrations } from "@/components/sections/integrations";
 import { PageIntro } from "@/components/shared/page-intro";
-import { about, brand, links, profile } from "@/content/data";
+import { about, links, profile } from "@/content/data";
 import { SITE_URL } from "@/lib/constants";
-import { canonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Sobre a SSNEX",
-  description:
-    "A SSNEX nasceu da experiência prática com operações, implantação de tecnologia e integração de sistemas. Conheça a abordagem e o fundador.",
-  alternates: canonical("/sobre"),
+  ...pageMetadata({
+    title: "Sobre a SSNEX",
+    description:
+      "A SSNEX nasceu da experiência prática com operações, implantação de tecnologia e integração de sistemas. Conheça a abordagem e o fundador.",
+    path: "/sobre",
+  }),
 };
 
 /** O fundador, com dados reais de trajetória. */
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
   name: profile.name,
   jobTitle: profile.role,
   url: `${SITE_URL}/sobre`,
-  worksFor: { "@type": "Organization", name: brand.name },
+  worksFor: { "@type": "Organization", name: profile.worksFor },
   alumniOf: { "@type": "CollegeOrUniversity", name: profile.alumniOf },
   sameAs: [links.linkedin, links.instagram],
 };

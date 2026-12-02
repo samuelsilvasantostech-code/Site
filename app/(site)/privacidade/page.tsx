@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 
 import { privacy } from "@/content/data";
-import { canonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Aviso de Privacidade",
-  description:
-    "Como a SSNEX trata os dados pessoais coletados pelo site, conforme a Lei Geral de Proteção de Dados (LGPD).",
-  alternates: canonical("/privacidade"),
+  ...pageMetadata({
+    title: "Aviso de Privacidade",
+    description:
+      "Como a SSNEX trata os dados pessoais coletados pelo site, conforme a Lei Geral de Proteção de Dados (LGPD).",
+    path: "/privacidade",
+  }),
 };
 
 export default function PrivacyPage() {

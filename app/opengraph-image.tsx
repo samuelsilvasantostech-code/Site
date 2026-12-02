@@ -26,12 +26,10 @@ const font = (file: string) => readFile(join(process.cwd(), "app/fonts/og", file
 const markSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARK_VIEWBOX}"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0.2"><stop offset="0" stop-color="#1D4ED8"/><stop offset="0.55" stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs><g fill="url(#g)" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round">${MARK_PATHS.map((d) => `<path d="${d}"/>`).join("")}</g></svg>`;
 const markSrc = `data:image/svg+xml;base64,${Buffer.from(markSvg).toString("base64")}`;
 
-export default async function OpengraphImage() {
-  const [montserrat, inter] = await Promise.all([
-    font("montserrat-700.ttf"),
-    font("inter-500.ttf"),
-  ]);
+/* Fontes lidas uma vez, no carregamento do módulo: a imagem fica estática no build. */
+const [montserrat, inter] = await Promise.all([font("montserrat-700.ttf"), font("inter-500.ttf")]);
 
+export default function OpengraphImage() {
   return new ImageResponse(
     <div
       style={{

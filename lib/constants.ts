@@ -1,8 +1,23 @@
-/** URL pública do site, sem barra final. Usada em metadata, sitemap, robots e JSON-LD. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
-  /\/$/,
-  "",
-);
+/**
+ * URL pública do site, sem barra final. Usada em metadata, sitemap, robots e
+ * JSON-LD. Ordem: variável do projeto, domínio de produção informado pela
+ * Vercel e, só fora da Vercel, localhost.
+ */
+const vercelProductionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : undefined;
+
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  vercelProductionUrl ||
+  "http://localhost:3000"
+).replace(/\/$/, "");
+
+if (process.env.VERCEL_ENV === "production" && !process.env.NEXT_PUBLIC_SITE_URL) {
+  console.warn(
+    `[seo] NEXT_PUBLIC_SITE_URL não definida em produção; usando ${SITE_URL}. Defina-a na Vercel.`,
+  );
+}
 
 /** Cor de fundo do tema escuro (padrão). Usada em `theme-color` e no manifest. */
 export const THEME_COLOR_DARK = "#05070A";

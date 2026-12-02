@@ -11,7 +11,7 @@ import { hasVerifiedMetrics, ProjectKindBadge } from "@/components/shared/projec
 import { DataFlowDiagram } from "@/components/ui/data-flow-diagram";
 import { projectKinds, projects, services, ui } from "@/content/data";
 import { cn } from "@/lib/utils";
-import { canonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 function findProject(slug: string) {
   const index = projects.items.findIndex((item) => item.slug === slug);
@@ -34,12 +34,7 @@ export async function generateMetadata({
   const found = findProject(slug);
   if (!found) return {};
   const description = `${found.item.summary} ${found.item.benefit}`;
-  return {
-    title: found.item.title,
-    description,
-    alternates: canonical(`/projetos/${slug}`),
-    openGraph: { title: found.item.title, description, url: `/projetos/${slug}` },
-  };
+  return pageMetadata({ title: found.item.title, description, path: `/projetos/${slug}` });
 }
 
 /** Um bloco do case: rótulo técnico à esquerda, conteúdo à direita (desktop). */

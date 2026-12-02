@@ -7,13 +7,15 @@ import { ContactForm } from "@/components/sections/contact-form";
 import { WhatsappLink } from "@/components/shared/whatsapp-link";
 import { contactPage, finalCta, links } from "@/content/data";
 import { prettyUrl } from "@/lib/format";
-import { canonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Contato e diagnóstico",
-  description:
-    "Conte o desafio da sua empresa com automação de processos, integração de sistemas, inteligência artificial ou suporte tecnológico e solicite um diagnóstico.",
-  alternates: canonical("/contato"),
+  ...pageMetadata({
+    title: "Contato e diagnóstico",
+    description:
+      "Conte o desafio da sua empresa com automação de processos, integração de sistemas, inteligência artificial ou suporte tecnológico e solicite um diagnóstico.",
+    path: "/contato",
+  }),
 };
 
 const channelClass =

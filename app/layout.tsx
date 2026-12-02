@@ -6,14 +6,13 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { brand, profile, seo, ui } from "@/content/data";
-import { SITE_URL, THEME_COLOR_DARK } from "@/lib/constants";
-import { canonical } from "@/lib/seo";
+import { SITE_URL, THEME_COLOR_DARK, THEME_COLOR_LIGHT } from "@/lib/constants";
 
 import "./globals.css";
 
 /* Fontes da marca, servidas pelo próprio site (o Next baixa e hospeda no build):
    Geist no display e no texto, Geist Mono nos rótulos técnicos. */
-const geist = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-geist", display: "swap" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
@@ -27,25 +26,21 @@ export const metadata: Metadata = {
   applicationName: brand.name,
   authors: [{ name: profile.name, url: SITE_URL }],
   creator: profile.name,
-  alternates: canonical("/"),
+  /* Título, descrição, canonical e previews de cada página vêm de `pageMetadata`. */
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "/",
     siteName: `${brand.name} ${brand.descriptor}`,
-    title: seo.title,
-    description: seo.description,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: seo.title,
-    description: seo.description,
-  },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: THEME_COLOR_DARK,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_COLOR_LIGHT },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR_DARK },
+  ],
   colorScheme: "dark light",
 };
 
