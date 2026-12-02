@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Serviços de automação de processos, integração de sistemas e IA",
     description:
-      "Automação de processos, integração de sistemas e APIs, soluções com inteligência artificial e consultoria em tecnologia para pequenas e médias empresas.",
+      "Automação de cobranças e rotinas, integração de ERP, CRM e WhatsApp, criação de sites, IA e consultoria para PMEs, com o que está incluído e o que não está.",
     path: "/servicos",
   }),
 };

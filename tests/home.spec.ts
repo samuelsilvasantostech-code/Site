@@ -6,14 +6,14 @@ test.describe("página inicial", () => {
   test("segue o fluxo problema, solução, evidência, processo e contato", async ({ page }) => {
     await gotoReady(page, "/");
     await expect(
-      page.getByRole("heading", { level: 1, name: /Sua empresa pode trabalhar melhor/ }),
+      page.getByRole("heading", { level: 1, name: /Seus sistemas conversando/ }),
     ).toBeVisible();
     for (const title of [
-      "Problemas que resolvemos",
-      "Soluções tecnológicas para sua operação",
-      "Soluções que já funcionam na prática",
-      "Como trabalhamos",
-      "Vamos identificar onde a tecnologia pode melhorar sua operação?",
+      "Isso acontece na sua empresa?",
+      "O que sai das mãos da sua equipe",
+      "A experiência por trás da SSNEX",
+      "Do primeiro contato à solução funcionando",
+      "Qual tarefa da sua empresa você queria nunca mais fazer à mão?",
     ]) {
       await expect(page.getByRole("heading", { level: 2, name: title })).toBeAttached();
     }
@@ -29,13 +29,13 @@ test.describe("página inicial", () => {
     // Folga para o modo dev, que compila a página de destino no primeiro acesso.
     await expect(page).toHaveURL(/\/contato$/, { timeout: 15_000 });
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Vamos conversar sobre o que sua empresa precisa melhorar?",
+      "Conte o que está travando na sua empresa.",
     );
   });
 
   test("CTA secundário leva à página de serviços", async ({ page }) => {
     await gotoReady(page, "/");
-    await page.getByRole("link", { name: "Conhecer soluções" }).click();
+    await page.getByRole("link", { name: "Ver o que a SSNEX resolve" }).click();
     await expect(page).toHaveURL(/\/servicos$/, { timeout: 15_000 });
   });
 
@@ -112,13 +112,13 @@ test("menu de comandos abre com Ctrl+K e leva a um projeto", async ({ page }) =>
 
 test("dúvidas frequentes abrem e fecham pelo teclado", async ({ page }) => {
   await gotoReady(page, "/servicos");
-  const question = page.getByRole("button", { name: "Como é definido o valor de um projeto?" });
+  const question = page.getByRole("button", { name: "Quanto custa?" });
   await expect(question).toHaveAttribute("aria-expanded", "false");
   await question.focus();
   await page.keyboard.press("Enter");
   await expect(question).toHaveAttribute("aria-expanded", "true");
   await expect(
-    page.getByText(/enviamos uma proposta com escopo, prazo e investimento/),
+    page.getByText(/você recebe uma proposta com escopo, prazo e investimento/),
   ).toBeVisible();
   await page.keyboard.press("Space");
   await expect(question).toHaveAttribute("aria-expanded", "false");

@@ -108,7 +108,7 @@ export const brand = {
   /** Assinatura oficial: não traduzir. A segunda parte aparece em azul. */
   tagline: { lead: "Your systems.", highlight: "More possibilities." },
   taglineTranslation: "Seus sistemas. Mais possibilidades.",
-  slogan: "Soluções tecnológicas para um futuro mais conectado.",
+  slogan: "Seus sistemas trabalhando juntos, para sua equipe sair do trabalho manual.",
 };
 
 export const links = {
@@ -137,9 +137,9 @@ export const profile = {
 };
 
 export const seo = {
-  title: `${brand.name} | Automação de processos e integração de sistemas para empresas`,
+  title: `${brand.name} | Automação, integração de sistemas e sites para PMEs`,
   description:
-    "Consultoria de tecnologia para pequenas e médias empresas: automação de processos, integração de sistemas e APIs, criação de sites e sistemas web, soluções com inteligência artificial e suporte tecnológico.",
+    "Chega de digitar o mesmo dado duas vezes. A SSNEX automatiza cobranças e rotinas, conecta ERP, CRM e WhatsApp e cria sites para PMEs. Diagnóstico gratuito.",
   ogAlt: `${brand.name} ${brand.descriptor}: Your systems. More possibilities.`,
   knowsAbout: [
     "Automação de processos",
@@ -183,7 +183,7 @@ export const ui = {
   social: "Redes e contato",
   home: "Página inicial",
   problem: "O desafio",
-  solution: "O que fizemos",
+  solution: "A solução",
   benefit: "Resultado para o negócio",
   flow: "Como funciona",
   relatedService: "Serviço relacionado",
@@ -215,10 +215,10 @@ export const ui = {
 /* ================================================================== */
 
 export const hero = {
-  headline: "Sua empresa pode trabalhar melhor. A tecnologia precisa acompanhar.",
+  headline: "Seus sistemas conversando. Sua equipe livre do retrabalho.",
   description:
-    "Conectamos sistemas, automatizamos processos e criamos sites e sistemas web para empresas que querem operar com mais eficiência.",
-  secondaryCta: { label: "Conhecer soluções", href: "/servicos" },
+    "Pedido digitado duas vezes, boleto enviado um por um, cliente esperando resposta no WhatsApp. A SSNEX conecta seus sistemas e automatiza essa rotina.",
+  secondaryCta: { label: "Ver o que a SSNEX resolve", href: "/servicos" },
   /** Rótulos da ilustração de sistemas conectados (decorativa). */
   diagram: {
     hub: brand.name,
@@ -227,62 +227,67 @@ export const hero = {
 };
 
 export const problems = {
-  headline: "Problemas que resolvemos",
-  intro: "Reconhece algum destes cenários na sua operação? Cada um tem um caminho prático.",
+  headline: "Isso acontece na sua empresa?",
+  intro:
+    "Se você se reconheceu em algum destes cenários, dá para resolver, sem jogar fora o que já funciona.",
   cards: [
     {
       icon: "repeat" as IconName,
-      title: "Processos manuais e repetitivos",
+      title: "Tarefas que só saem se alguém lembrar",
       description:
-        "A equipe repete tarefas que poderiam rodar sozinhas, com risco de erro e atraso.",
+        "Boleto enviado um por um, confirmação de agenda que ninguém mandou. Se a pessoa falta, a rotina para.",
       solution: { label: "Automação de Processos", href: "/servicos#automacao" },
     },
     {
       icon: "unplug" as IconName,
-      title: "Sistemas que não se comunicam",
-      description: "O mesmo dado é digitado em mais de um sistema, e as informações não batem.",
+      title: "O mesmo pedido digitado duas vezes",
+      description:
+        "A venda fecha no sistema de vendas e alguém digita tudo de novo no de gestão. Um erro e os números não batem.",
       solution: { label: "Integração de Sistemas", href: "/servicos#integracao" },
     },
     {
       icon: "database" as IconName,
-      title: "Informações espalhadas em diferentes plataformas",
-      description: "Os dados existem, mas estão em lugares diferentes e dão trabalho para juntar.",
+      title: "Relatório que leva a tarde inteira",
+      description:
+        "Vendas numa planilha, atendimento em outra tela, anúncios em outro painel. Juntar tudo para decidir dá trabalho.",
       solution: { label: "Integração de Sistemas", href: "/servicos#integracao" },
     },
     {
       icon: "network" as IconName,
-      title: "Operações difíceis de acompanhar e controlar",
-      description: "Falta visibilidade sobre o que acontece no processo e onde ele trava.",
+      title: "Cliente esperando, e ninguém sabe por quê",
+      description:
+        "O lead esfriou, o cliente ficou sem resposta no WhatsApp, e ninguém sabe em que etapa o processo travou.",
       solution: { label: "Consultoria e Suporte Tecnológico", href: "/servicos#consultoria" },
     },
   ],
 };
 
 export const services: { headline: string; intro: string; items: Service[] } = {
-  headline: "Soluções tecnológicas para sua operação",
+  headline: "O que sai das mãos da sua equipe",
   intro:
-    "Automação, integração e sites são o centro do trabalho. Inteligência artificial e consultoria entram quando agregam valor real.",
+    "Automatizar o que se repete, conectar os sistemas que você já usa e criar sites que trazem contato. IA e consultoria entram quando ajudam de verdade.",
   items: [
     {
       slug: "automacao",
       tier: "principal",
       icon: "workflow",
       name: "Automação de Processos",
-      summary: "Rotinas, notificações e fluxos que hoje dependem de alguém lembrar de fazer.",
+      summary:
+        "Cobrança, aviso e retorno ao cliente saindo na hora certa, sem ninguém precisar lembrar.",
       description:
-        "Tarefas repetitivas consomem tempo da equipe e abrem espaço para erros. Automatizamos atividades operacionais, notificações, fluxos de trabalho e rotinas de dados, com registro do que foi executado.",
+        "Se uma tarefa se repete todo dia, ela pode rodar sozinha. A SSNEX automatiza cobranças, avisos a clientes, distribuição de leads e rotinas de planilha, com registro de cada execução para você saber o que saiu e o que falhou.",
       examples: [
-        "Lembretes de cobrança automatizados.",
-        "Distribuição e qualificação de leads.",
-        "Comunicação automática com clientes.",
-        "Fluxos operacionais e notificações.",
-        "Sincronização de dados e tarefas agendadas.",
+        "Boleto e lembrete de vencimento enviados pelo WhatsApp.",
+        "Lead novo encaminhado na hora para o vendedor certo.",
+        "Confirmação de pedido ou de horário enviada ao cliente.",
+        "Aviso para a equipe quando algo sai do normal.",
+        "Planilhas e relatórios atualizados sozinhos, todo dia.",
       ],
-      cta: "Explorar automação",
+      cta: "Ver o que dá para automatizar",
       problems: [
-        "A equipe repete as mesmas tarefas todos os dias, copiando dados de um lugar para outro.",
-        "Etapas dependem de alguém lembrar de fazer, e atrasos viram retrabalho.",
-        "Não há registro claro do que foi executado e do que falhou.",
+        "Alguém da equipe passa boa parte do dia copiando dados de um lugar para outro.",
+        "A cobrança só sai se alguém lembrar, e quando essa pessoa falta, tudo atrasa.",
+        "Você não sabe o que foi enviado ao cliente e o que ficou para trás.",
       ],
       deliverables: [
         "Mapeamento do processo atual e do fluxo automatizado proposto.",
@@ -306,21 +311,21 @@ export const services: { headline: string; intro: string; items: Service[] } = {
       tier: "principal",
       icon: "plug",
       name: "Integração de Sistemas",
-      summary: "ERP, CRM, WhatsApp, pagamentos e bancos de dados trocando informações sozinhos.",
+      summary: "A venda fechada aparece no financeiro sem ninguém digitar de novo.",
       description:
-        "Quando os sistemas não conversam, a equipe vira a ponte entre eles. Conectamos ERPs, CRMs, plataformas de mensagens, meios de pagamento, bancos de dados e aplicações por APIs, webhooks e plataformas de automação.",
+        "Quando os sistemas não conversam, a sua equipe vira a ponte entre eles. A SSNEX conecta ERP, CRM, WhatsApp, meios de pagamento e planilhas para que a informação digitada uma vez apareça onde precisa, certa e na hora.",
       examples: [
-        "Integração entre ERP e CRM.",
-        "WhatsApp integrado aos sistemas da empresa.",
-        "Sincronização do status de pagamentos.",
-        "Criação e atualização automática de registros.",
-        "Centralização de dados de diferentes plataformas.",
+        "Venda fechada no CRM criada sozinha no ERP.",
+        "Dados do cliente na tela de quem atende no WhatsApp.",
+        "Pagamento confirmado atualizando o pedido na hora.",
+        "Lead do anúncio entrando no CRM no mesmo minuto.",
+        "Vendas, atendimento e anúncios reunidos em um só painel.",
       ],
-      cta: "Explorar integrações",
+      cta: "Ver o que dá para conectar",
       problems: [
-        "O mesmo dado é digitado em mais de um sistema, e as informações não batem.",
-        "A equipe troca de tela o tempo todo para encontrar o que precisa.",
-        "Integrações antigas param sem aviso e ninguém sabe onde está o erro.",
+        "O mesmo pedido é digitado em dois sistemas, e os números nunca batem.",
+        "Para responder o cliente, a equipe abre três telas e ele fica esperando.",
+        "Uma integração para de funcionar e ninguém percebe até o cliente reclamar.",
       ],
       deliverables: [
         "Análise das APIs e dos dados que precisam circular.",
@@ -344,22 +349,21 @@ export const services: { headline: string; intro: string; items: Service[] } = {
       tier: "principal",
       icon: "layout",
       name: "Criação de Sites e Sistemas Web",
-      summary:
-        "Sites, páginas e plataformas web rápidos, claros e ligados aos sistemas da empresa.",
+      summary: "Um site que explica o que você faz e leva o visitante a chamar você.",
       description:
-        "Um site lento, confuso ou desatualizado afasta clientes e não gera contato. Criamos sites institucionais, páginas de venda, áreas de membros e sistemas web sob medida, com mensagem clara, bom desempenho e integração com as ferramentas que a empresa já usa.",
+        "Site bonito que não traz contato é só despesa. A SSNEX cria sites, páginas de venda, áreas de membros e sistemas web com mensagem clara, rápidos no celular e com cada contato caindo direto no seu WhatsApp ou CRM, sem se perder no e-mail.",
       examples: [
-        "Sites institucionais e páginas de apresentação.",
-        "Páginas de venda e de captura de contatos.",
-        "Áreas de membros e plataformas de cursos.",
-        "Painéis e sistemas web internos.",
-        "Formulários ligados ao CRM e ao WhatsApp.",
+        "Site que apresenta a empresa e leva ao contato.",
+        "Página de venda para um produto ou campanha.",
+        "Área de membros e plataforma de cursos para clientes.",
+        "Sistema web interno no lugar da planilha compartilhada.",
+        "Formulário que entrega o contato direto no CRM ou no WhatsApp.",
       ],
-      cta: "Explorar criação de sites",
+      cta: "Ver criação de sites",
       problems: [
-        "O site não explica o que a empresa faz, e o visitante vai embora sem entrar em contato.",
-        "Atualizar um texto ou uma página depende de alguém técnico.",
-        "Os contatos do site chegam por e-mail e se perdem antes de virar atendimento.",
+        "O visitante não entende o que você vende e vai embora sem chamar.",
+        "Para trocar um texto do site, você precisa esperar alguém técnico.",
+        "O contato do formulário cai no e-mail e ninguém responde a tempo.",
       ],
       deliverables: [
         "Estrutura e textos organizados a partir do que o cliente precisa entender.",
@@ -383,20 +387,21 @@ export const services: { headline: string; intro: string; items: Service[] } = {
       tier: "complementar",
       icon: "sparkles",
       name: "Soluções com Inteligência Artificial",
-      summary: "IA aplicada a tarefas específicas, quando ela traz valor de negócio.",
+      summary:
+        "IA para separar pedidos, resumir mensagens e ler documentos, com uma pessoa revisando.",
       description:
-        "Nem todo projeto precisa de IA. Quando faz sentido, aplicamos inteligência artificial ao processamento de informações, ao atendimento assistido e à classificação de demandas, integrada aos sistemas que a empresa já usa e com supervisão humana.",
+        "Nem todo problema precisa de IA, e a SSNEX diz isso com franqueza. Quando ela ajuda, entra em tarefas bem definidas: separar pedidos de dúvidas, resumir conversas, tirar dados de documentos. Sempre ligada aos seus sistemas e com uma pessoa revisando.",
       examples: [
-        "Processamento de informações com apoio de IA.",
-        "Classificação e encaminhamento de solicitações.",
-        "Fluxos de atendimento apoiados por IA.",
-        "IA integrada aos sistemas existentes.",
+        "Mensagens separadas por assunto e enviadas ao setor certo.",
+        "Dados de documentos e e-mails organizados sem digitação.",
+        "Sugestão de resposta para o atendente revisar e enviar.",
+        "Resumo da conversa salvo no cadastro do cliente.",
       ],
-      cta: "Explorar soluções com IA",
+      cta: "Ver onde a IA ajuda",
       problems: [
-        "Muitas solicitações chegam sem triagem e consomem o tempo da equipe.",
-        "Informações importantes ficam presas em textos, e-mails e documentos.",
-        "Há interesse em IA, mas não está claro onde ela traz valor real.",
+        "Chegam muitas mensagens misturadas, e a equipe perde tempo só separando.",
+        "Informação importante fica presa em e-mails, PDFs e conversas.",
+        "Você quer usar IA, mas não sabe onde ela ajuda e onde só complica.",
       ],
       deliverables: [
         "Avaliação do caso de uso e dos riscos antes de implementar.",
@@ -420,20 +425,20 @@ export const services: { headline: string; intro: string; items: Service[] } = {
       tier: "complementar",
       icon: "compass",
       name: "Consultoria e Suporte Tecnológico",
-      summary: "Diagnóstico, planejamento e evolução da tecnologia que a empresa já tem.",
+      summary: "Um olhar de fora para achar onde a operação trava e por onde começar.",
       description:
-        "Antes de implementar, é preciso saber onde está o gargalo. Identificamos pontos de melhoria, avaliamos requisitos técnicos, recomendamos soluções e apoiamos a evolução da tecnologia da empresa.",
+        "Antes de gastar com ferramenta nova, vale saber onde está o gargalo. A SSNEX olha como o trabalho acontece hoje, aponta o que vale resolver primeiro e cuida da evolução do que já foi implantado.",
       examples: [
-        "Diagnóstico técnico.",
-        "Avaliação de processos e integrações.",
-        "Planejamento de arquitetura e implementação.",
-        "Melhoria contínua e suporte técnico.",
+        "Mapa de onde o processo trava e por quê.",
+        "Segunda opinião antes de contratar um sistema novo.",
+        "Plano do que resolver primeiro, com escopo e passos.",
+        "Suporte para manter e melhorar o que já funciona.",
       ],
-      cta: "Conhecer consultoria",
+      cta: "Conversar sobre o meu caso",
       problems: [
-        "Não está claro por onde começar a melhorar a operação com tecnologia.",
-        "Soluções existentes funcionam, mas ninguém sabe exatamente como.",
-        "Falta alguém técnico para acompanhar e evoluir o que já foi implantado.",
+        "Você sabe que dá para melhorar, mas não sabe por onde começar.",
+        "A automação funciona, mas quem montou saiu e ninguém sabe como mexer.",
+        "Falta alguém técnico de confiança para acompanhar o que já existe.",
       ],
       deliverables: [
         "Diagnóstico com os pontos de melhoria priorizados.",
@@ -454,69 +459,75 @@ export const services: { headline: string; intro: string; items: Service[] } = {
 };
 
 export const howItWorks = {
-  headline: "Como trabalhamos",
-  intro: "Um caminho claro do problema à solução em funcionamento.",
+  headline: "Do primeiro contato à solução funcionando",
+  intro: "O diagnóstico é gratuito. Você só decide contratar depois de ler a proposta.",
   steps: [
     {
-      title: "Entendimento",
-      description: "Entendemos o processo, os desafios e o resultado que a empresa espera.",
-    },
-    {
-      title: "Planejamento",
+      title: "Diagnóstico gratuito",
       description:
-        "Definimos a solução adequada, o escopo técnico, os requisitos e o plano de implementação.",
+        "Uma conversa sobre como o trabalho acontece hoje, onde ele trava e o que você quer resolver.",
     },
     {
-      title: "Implementação",
-      description: "Desenvolvemos, configuramos, integramos e testamos a solução combinada.",
+      title: "Proposta por escrito",
+      description:
+        "Você recebe o que será feito, o que fica de fora, o prazo e o investimento, antes de qualquer compromisso.",
+    },
+    {
+      title: "Construção e testes",
+      description:
+        "A SSNEX constrói, conecta e testa tudo com dados reais da sua operação antes de colocar para rodar.",
     },
     {
       title: "Acompanhamento",
       description:
-        "Validamos o resultado, documentamos a solução e avaliamos o suporte ou as melhorias combinadas.",
+        "As primeiras execuções são acompanhadas de perto, os ajustes combinados são feitos e tudo fica documentado.",
     },
   ],
 };
 
 export const principles = {
-  headline: "Soluções pensadas para funcionar na prática.",
-  intro: "Os princípios que orientam cada projeto da SSNEX.",
+  headline: "Feito para funcionar na segunda-feira de manhã.",
+  intro: "O que você pode esperar de qualquer projeto da SSNEX.",
   items: [
     {
       icon: "target" as IconName,
-      title: "Foco nas necessidades reais da empresa",
-      description: "A tecnologia entra para resolver um problema da operação, não por si só.",
+      title: "Seu problema vem antes da ferramenta",
+      description:
+        "Se uma planilha bem organizada resolve, a SSNEX diz. Tecnologia entra só onde faz diferença.",
     },
     {
       icon: "file-check" as IconName,
-      title: "Escopo e entregas definidos com clareza",
-      description: "Você sabe o que será entregue, em que prazo e o que fica fora.",
+      title: "Você sabe o que está contratando",
+      description: "Entregas, prazo e o que fica de fora por escrito, antes de começar.",
     },
     {
       icon: "plug" as IconName,
-      title: "Integrações documentadas e testadas",
-      description: "Cada integração é testada com dados reais e documentada.",
+      title: "Testado com os seus dados",
+      description:
+        "Cada integração é testada com dados reais da operação e documentada, sem caixa-preta.",
     },
     {
       icon: "shield" as IconName,
-      title: "Atenção à segurança e à manutenção",
-      description: "Credenciais protegidas, falhas tratadas e soluções fáceis de manter.",
+      title: "Feito para durar",
+      description:
+        "Senhas protegidas, falhas que avisam em vez de parar em silêncio e solução fácil de manter.",
     },
     {
       icon: "message" as IconName,
-      title: "Comunicação técnica acessível",
-      description: "Explicações claras, sem jargão desnecessário, para quem decide.",
+      title: "Você fala com quem faz",
+      description:
+        "Sem intermediário e sem jargão: quem conversa com você é quem constrói a solução.",
     },
   ],
 };
 
 export const finalCta = {
-  headline: "Vamos identificar onde a tecnologia pode melhorar sua operação?",
+  headline: "Qual tarefa da sua empresa você queria nunca mais fazer à mão?",
   description:
-    "Conte um pouco sobre o processo que deseja melhorar. O diagnóstico é gratuito e sem compromisso.",
+    "Conte qual é. No diagnóstico gratuito e sem compromisso, você recebe uma resposta franca: se dá para resolver, como e por onde começar.",
   secondaryLabel: "Falar com a SSNEX",
   whatsappMessage:
-    "Olá! Vim pelo site da SSNEX e quero conversar sobre um desafio da minha empresa.",
+    "Olá! Vim pelo site da SSNEX. Tem uma tarefa na minha empresa que eu queria parar de fazer à mão.",
 };
 
 /* ================================================================== */
@@ -561,9 +572,9 @@ export const projectKinds: Record<ProjectKind, { label: string; description: str
 };
 
 export const projects: { headline: string; intro: string; items: CaseStudy[] } = {
-  headline: "Soluções que já funcionam na prática",
+  headline: "A experiência por trás da SSNEX",
   intro:
-    "Veja como automação, integração e plataformas web tiram o trabalho manual das mãos da equipe e deixam a operação mais ágil, em empresas com desafios parecidos com os seus.",
+    "Cobranças que saem sozinhas, leads que chegam na hora, atendimento sem troca de tela. São projetos da trajetória do fundador, Samuel Silva Santos, vários com a Kentro Sistemas, e cada um mostra de onde vem.",
   items: [
     {
       kind: "kentro",
@@ -580,7 +591,7 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       problem:
         "Os cursos tinham crescido sem organização: aulas repetidas em mais de um curso, conteúdo faltando, nomes que não correspondiam ao que era ensinado e nenhum caminho claro para quem chegava. Cada cliente precisava descobrir sozinho por onde começar, e as dúvidas voltavam para a equipe de implantação e suporte.",
       solution:
-        "Mapeamos todo o conteúdo existente, eliminamos repetições, identificamos as lacunas e reorganizamos tudo em trilhas por função, do atendente à gestão e às integrações. Construímos uma nova área de membros com acompanhamento de progresso, avaliações, certificado e um painel para a equipe publicar conteúdo sem mexer em código.",
+        "Todo o conteúdo existente foi mapeado: repetições eliminadas, lacunas identificadas e tudo reorganizado em trilhas por função, do atendente à gestão e às integrações. Uma nova área de membros foi construída com acompanhamento de progresso, avaliações, certificado e um painel para a equipe publicar conteúdo sem mexer em código.",
       stepsOrdered: true,
       steps: [
         "Levantamento do conteúdo atual, com repetições e lacunas identificadas",
@@ -607,7 +618,7 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       problem:
         "O paciente chama no WhatsApp e o atendente precisa sair da conversa, abrir o sistema da clínica, procurar a agenda, voltar e copiar o horário. Cada troca de tela é um paciente esperando e uma chance de errar, e a gestão não tinha como acompanhar o que a recepção fazia.",
       solution:
-        "Desenvolvemos com a Kentro Sistemas o ClinFy, uma extensão que fica ao lado de cada conversa e grava direto no sistema da clínica. O atendente encontra o paciente, vê a agenda e marca a consulta sem sair do atendimento, e a gestão ganha um painel com o que acontece na recepção.",
+        "Com a Kentro Sistemas, o fundador desenvolveu o ClinFy, uma extensão que fica ao lado de cada conversa e grava direto no sistema da clínica. O atendente encontra o paciente, vê a agenda e marca a consulta sem sair do atendimento, e a gestão ganha um painel com o que acontece na recepção.",
       steps: [
         "Paciente encontrado na hora, sem sair da conversa",
         "Agenda dos profissionais e horários livres à vista",
@@ -633,7 +644,7 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       problem:
         "Pequenas e médias empresas sentem a dor de processos manuais e sistemas desconectados, mas nem sempre sabem que existe solução ou por onde começar. A proposta precisava ser explicada em linguagem de negócio, sem jargão, e levar o visitante até o contato.",
       solution:
-        "Idealizamos a SSNEX e construímos o site do zero: mensagem organizada em problema, solução e benefício, serviços explicados com o que entregam e o que fica fora, exemplos de projetos e um diagnóstico gratuito com formulário guiado e contato direto pelo WhatsApp.",
+        "O fundador idealizou a SSNEX e construiu o site do zero: mensagem organizada em problema, solução e benefício, serviços explicados com o que entregam e o que fica fora, exemplos de projetos e um diagnóstico gratuito com formulário guiado e contato direto pelo WhatsApp.",
       steps: [
         "Mensagem em linguagem de negócio, do problema ao benefício",
         "Serviços explicados com entregas e limites do escopo",
@@ -654,13 +665,13 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       featured: true,
       benefit:
         "Equipe financeira livre do envio manual, cobranças entregues no prazo e menos erros no contato com o cliente.",
-      flow: ["Sistema financeiro", "Automação SSNEX", "WhatsApp do cliente"],
+      flow: ["Sistema financeiro", "Envio automático", "WhatsApp do cliente"],
       summary:
         "O financeiro deixou de enviar boleto por boleto. As cobranças chegam ao cliente no canal que ele mais usa.",
       problem:
         "O financeiro enviava cada boleto à mão pelo WhatsApp. Com o volume de cobranças do mês, o envio atrasava, tomava horas da equipe e qualquer erro de digitação virava retrabalho.",
       solution:
-        "Criamos uma rotina de cobrança que trabalha sozinha: todos os dias, em horários definidos, ela reúne as cobranças do sistema financeiro, prepara a mensagem com o boleto e entrega ao cliente pelo WhatsApp.",
+        "Uma rotina de cobrança que trabalha sozinha: todos os dias, em horários definidos, ela reúne as cobranças do sistema financeiro, prepara a mensagem com o boleto e entrega ao cliente pelo WhatsApp.",
       steps: [
         "Reúne todas as cobranças do período, sem deixar nenhuma de fora",
         "Envia cada boleto com uma mensagem clara e personalizada",
@@ -678,13 +689,13 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       service: "automacao",
       benefit:
         "Cobrança organizada e profissional, sem mensagens duplicadas e sem constranger quem já pagou.",
-      flow: ["Sistema financeiro", "Régua SSNEX", "WhatsApp do cliente"],
+      flow: ["Sistema financeiro", "Régua de cobrança", "WhatsApp do cliente"],
       summary:
         "Cada cliente recebe a mensagem certa, no momento certo, conforme a situação da sua cobrança.",
       problem:
         "Cobrar no dia certo e com o tom certo exige saber em que pé está cada cobrança. Sem esse controle, quem já tinha pago podia receber lembrete, e quem estava em atraso podia ficar sem contato.",
       solution:
-        "Desenvolvemos uma régua de cobrança que acompanha cada título do vencimento ao pagamento e decide sozinha quem deve ser lembrado, quando e com qual mensagem.",
+        "Uma régua de cobrança que acompanha cada título do vencimento ao pagamento e decide sozinha quem deve ser lembrado, quando e com qual mensagem.",
       stepsOrdered: true,
       steps: [
         "Acompanha a situação de cada cobrança: em aberto, vencida ou paga",
@@ -704,12 +715,12 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       service: "integracao",
       benefit:
         "Faturamento mais ágil, fim do recadastro e comercial e financeiro trabalhando com os mesmos dados.",
-      flow: ["CRM", "Integração SSNEX", "ERP"],
+      flow: ["CRM", "Integração automática", "ERP"],
       summary: "Negócio fechado pelo comercial já nasce no sistema de gestão, sem digitar de novo.",
       problem:
         "Cada venda fechada no CRM precisava ser cadastrada outra vez no ERP, à mão. O faturamento atrasava e os dois sistemas mostravam informações diferentes.",
       solution:
-        "Conectamos o CRM ao ERP: quando o vendedor fecha o negócio, a venda é criada automaticamente no sistema de gestão, já seguindo as regras de cobrança de vendas avulsas e de contratos recorrentes.",
+        "O CRM passou a conversar com o ERP: quando o vendedor fecha o negócio, a venda é criada automaticamente no sistema de gestão, já seguindo as regras de cobrança de vendas avulsas e de contratos recorrentes.",
       steps: [
         "Venda registrada no ERP no momento em que o negócio é fechado",
         "Tratamento próprio para vendas avulsas e para contratos recorrentes",
@@ -726,13 +737,13 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       service: "integracao",
       benefit:
         "Atendimento mais ágil e seguro, com a informação certa na tela de quem está falando com o cliente.",
-      flow: ["ERP", "Integração SSNEX", "Atendimento"],
+      flow: ["ERP", "Integração automática", "Atendimento"],
       summary:
         "Quem atende vê cadastro, pedidos e financeiro do cliente na mesma tela da conversa.",
       problem:
         "Para responder dúvidas sobre pedidos e pagamentos, a equipe de atendimento precisava consultar o ERP em outra tela. O cliente ficava esperando e a conversa perdia o ritmo.",
       solution:
-        "Integramos o ERP à plataforma de atendimento: as informações do cliente aparecem junto da conversa, prontas para a resposta.",
+        "O ERP foi integrado à plataforma de atendimento: as informações do cliente aparecem junto da conversa, prontas para a resposta.",
       steps: [
         "Cadastro, pedidos e situação financeira visíveis durante o atendimento",
         "Informações sempre atualizadas com o sistema de gestão",
@@ -749,12 +760,12 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       service: "integracao",
       benefit:
         "Fechamento financeiro com menos trabalho manual e informações de pagamento sempre à mão.",
-      flow: ["Operadora de cartão", "Integração SSNEX", "Gestão financeira"],
+      flow: ["Operadora de cartão", "Coleta automática", "Gestão financeira"],
       summary: "Vendas e recebimentos chegam aos sistemas da empresa sem conferência manual.",
       problem:
         "As informações de vendas e pagamentos ficavam no portal da operadora de cartão e eram conferidas e repassadas à mão, com risco de erro e atraso no fechamento.",
       solution:
-        "Conectamos a operadora de pagamentos aos sistemas da empresa: vendas e recebimentos são coletados e entregues automaticamente a quem precisa deles.",
+        "A operadora de pagamentos foi conectada aos sistemas da empresa: vendas e recebimentos são coletados e entregues automaticamente a quem precisa deles.",
       steps: [
         "Coleta automática das vendas e dos recebimentos",
         "Informações organizadas e prontas para conferência",
@@ -771,12 +782,12 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       service: "integracao",
       featured: true,
       benefit: "Comercial falando com o lead enquanto o interesse ainda está quente.",
-      flow: ["Anúncios", "Integração SSNEX", "CRM"],
+      flow: ["Anúncios", "Integração em tempo real", "CRM"],
       summary: "Quem preenche o formulário do anúncio aparece para o comercial na mesma hora.",
       problem:
         "Os leads das campanhas nas redes sociais chegavam ao comercial com atraso, em planilhas exportadas, e esfriavam antes do primeiro contato.",
       solution:
-        "Integramos os formulários dos anúncios ao CRM: cada contato entra no funil em tempo real, com a campanha de origem identificada e pronto para o vendedor agir.",
+        "Os formulários dos anúncios foram integrados ao CRM: cada contato entra no funil em tempo real, com a campanha de origem identificada e pronto para o vendedor agir.",
       steps: [
         "Lead criado no CRM assim que o formulário é enviado",
         "Origem e campanha identificadas em cada contato",
@@ -792,12 +803,12 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       title: "Indicadores do negócio em um só painel",
       service: "integracao",
       benefit: "Decisões tomadas com base em dados, com a operação inteira visível em um só lugar.",
-      flow: ["Atendimento e vendas", "Dados SSNEX", "Painéis de gestão"],
+      flow: ["Atendimento e vendas", "Base de dados única", "Painéis de gestão"],
       summary: "Atendimento, vendas, leads e anúncios reunidos em uma única visão para decidir.",
       problem:
         "Os dados de atendimento, vendas, leads e anúncios estavam espalhados em fontes diferentes. Montar um relatório dava trabalho, e a gestão decidia sem enxergar o todo.",
       solution:
-        "Centralizamos as informações em uma base única e criamos painéis com os indicadores que a gestão acompanha: atendimento, funil de vendas, origem dos leads e desempenho dos anúncios.",
+        "As informações foram centralizadas em uma base única, com painéis com os indicadores que a gestão acompanha: atendimento, funil de vendas, origem dos leads e desempenho dos anúncios.",
       steps: [
         "Dados de diferentes áreas reunidos em um só lugar",
         "Indicadores definidos junto com a gestão",
@@ -814,12 +825,12 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
       service: "integracao",
       benefit:
         "CRM organizado, relatórios em que dá para confiar e equipe trabalhando sobre dados corretos.",
-      flow: ["Base desorganizada", "Revisão SSNEX", "CRM confiável"],
+      flow: ["Base desorganizada", "Revisão com conferência", "CRM confiável"],
       summary: "Correção e carga de dados em massa, com conferência antes de qualquer alteração.",
       problem:
         "Com o tempo, o CRM acumulou oportunidades antigas e duplicadas. Corrigir registro por registro pela tela era inviável e arriscado, e os relatórios perdiam a confiabilidade.",
       solution:
-        "Criamos rotinas de limpeza e carga de dados em massa que primeiro mostram tudo o que será alterado e só executam depois da aprovação.",
+        "Rotinas de limpeza e carga de dados em massa que primeiro mostram tudo o que será alterado e só executam depois da aprovação.",
       steps: [
         "Simulação que mostra cada alteração antes de gravar",
         "Correções em massa, com registro de cada item alterado",
@@ -836,32 +847,32 @@ export const projects: { headline: string; intro: string; items: CaseStudy[] } =
 /* ================================================================== */
 
 export const about = {
-  headline: "Tecnologia a serviço da operação.",
+  headline: "Do atendimento ao cliente para a tecnologia.",
   intro:
-    "A SSNEX nasceu da experiência prática com operações, implantação de tecnologia e integração de sistemas. O objetivo é transformar necessidades operacionais em soluções digitais úteis, sustentáveis e alinhadas à realidade de cada negócio.",
-  approachTitle: "Como pensamos tecnologia",
+    "A SSNEX nasceu de quem já esteve do outro lado: atendendo cliente com sistema lento, informação em outra tela e fila parada. Hoje, o trabalho da SSNEX é evitar que a sua equipe passe por isso, com tecnologia do tamanho da sua empresa.",
+  approachTitle: "Como a SSNEX pensa tecnologia",
   approach: [
     {
       title: "Primeiro o processo, depois a ferramenta",
       description:
-        "Entendemos quem usa o fluxo, quando e o que acontece quando ele falha. Só então escolhemos a tecnologia.",
+        "Antes de falar em sistema, a SSNEX entende quem faz o trabalho, quando e o que acontece quando algo dá errado.",
     },
     {
-      title: "Integrações que continuam funcionando",
+      title: "Integrações que não param no mês seguinte",
       description:
-        "Autenticação, limites de API, paginação e falhas são tratados desde o início, e tudo fica documentado.",
+        "O que pode falhar é pensado desde o início, para a solução avisar em vez de parar em silêncio. E tudo fica documentado.",
     },
     {
-      title: "Melhoria contínua, sem complexidade desnecessária",
+      title: "Começar pelo que mais pesa",
       description:
-        "Começamos pelo que traz valor primeiro e evoluímos com base no uso real da solução.",
+        "Primeiro sai das mãos da equipe o que mais toma tempo. Depois a solução evolui com o uso real, sem complicar o que já funciona.",
     },
   ],
   founderTitle: "Quem está por trás da SSNEX",
   founderParagraphs: [
-    "A SSNEX foi fundada por Samuel Silva Santos. A trajetória começou na operação de atendimento ao cliente, vendo de perto o efeito de sistemas que não se comunicam: cliente esperando, informação digitada duas vezes, fila que não anda.",
-    "Depois veio a tecnologia: como Analista de Implantação na Kentro Sistemas, implantação de plataformas de atendimento omnichannel e desenvolvimento de integrações entre ERPs, CRMs, meios de pagamento e WhatsApp. Com a Kentro, também reestruturou o Kentro Academy e desenvolveu o ClinFy, que conecta o atendimento ao sistema das clínicas.",
-    "Essa combinação de operação e tecnologia define o jeito SSNEX de trabalhar: antes de escolher a ferramenta, entender quem usa o processo no dia a dia e o que acontece quando algo falha.",
+    "A SSNEX foi fundada por Samuel Silva Santos, de Montes Claros/MG. A história dele começou num contact center, na linha de frente do atendimento: cliente esperando, informação digitada duas vezes, sistema que não mostrava o que precisava. Foi ali que ele viu quanto a tecnologia errada custa para quem atende e para quem é atendido.",
+    "Hoje, como Analista de Implantação na Kentro Sistemas, ele implanta plataformas de atendimento por WhatsApp, chat e e-mail e conecta esses canais a ERPs, CRMs, meios de pagamento e painéis de dados. Desse trabalho saíram cobranças enviadas sozinhas pelo WhatsApp, leads chegando ao comercial em tempo real e, com a Kentro, o novo Kentro Academy e o ClinFy, que já é usado em clínicas.",
+    "A SSNEX é nova, e quem atende é o próprio fundador. Na prática, você fala direto com quem faz o trabalho, do diagnóstico à entrega, e cada projeto recebe a atenção de quem precisa que ele dê certo.",
   ],
   /** Foto opcional em `public/` (ex.: "/samuel.webp", 600×600). `null` oculta. */
   photo: null as string | null,
@@ -932,7 +943,7 @@ export const experience = {
 export const servicesPage = {
   headline: "Serviços",
   intro:
-    "Explicamos cada serviço em linguagem de negócio: os problemas que resolve, o que é entregue e o que fica fora do escopo.",
+    "Cada serviço explicado sem rodeio: o problema que resolve, o que você recebe e o que não está incluído. Assim você sabe exatamente o que está contratando.",
   labels: {
     problems: "Problemas que o serviço resolve",
     deliverables: "Possíveis entregas",
@@ -956,29 +967,39 @@ export const servicesPage = {
     title: "Dúvidas frequentes",
     items: [
       {
-        question: "Que tipo de sistema vocês conseguem integrar?",
+        question: "A SSNEX é uma empresa nova?",
         answer:
-          "Em geral, qualquer sistema que ofereça API ou webhooks: ERPs, CRMs, meios de pagamento, plataformas de atendimento e ferramentas de dados. A viabilidade de cada integração é confirmada no diagnóstico.",
+          "Sim, e ainda não tem clientes próprios para mostrar. A experiência vem do fundador, Samuel Silva Santos: ele começou no atendimento de um contact center e hoje, como Analista de Implantação na Kentro Sistemas, implanta plataformas de atendimento e integra ERPs, CRMs, pagamentos e WhatsApp. Os projetos do site mostram esse trabalho e dizem de onde cada um vem. E, para avaliar sem risco, o primeiro passo é um diagnóstico gratuito e sem compromisso.",
       },
       {
-        question: "Vocês trabalham com n8n ou com Make?",
+        question: "Quem vai fazer o trabalho?",
         answer:
-          "Com os dois. A escolha depende do volume, do orçamento e de onde a automação vai rodar. Quando a ferramenta não resolve, o trecho é desenvolvido em código.",
+          "O próprio fundador, do diagnóstico à entrega. Você conversa com quem constrói a solução, sem repasse de recado e sem precisar explicar o problema duas vezes.",
       },
       {
-        question: "E se a integração parar de funcionar?",
+        question: "Funciona com o sistema que eu já uso?",
         answer:
-          "Quando faz sentido, os fluxos registram as execuções e permitem reprocessar o que falhou. O suporte depois da entrega, se contratado, segue as condições combinadas.",
+          "Se o seu sistema tem API ou webhook, que são as portas que ele oferece para trocar informações com outros sistemas, em geral dá para conectar. Isso é confirmado no diagnóstico, antes de qualquer cobrança. Se não der, você fica sabendo ali, com a explicação do motivo.",
       },
       {
-        question: "Vocês também criam sites?",
+        question: "Preciso trocar de sistema?",
         answer:
-          "Sim. Criamos sites institucionais, páginas de venda, áreas de membros e sistemas web, já ligados aos sistemas que a empresa usa, como CRM e WhatsApp. O formato e o escopo são definidos no diagnóstico.",
+          "Não. A ideia é fazer os sistemas que você já usa trabalharem juntos. A SSNEX só sugere trocar algo quando ele realmente impede a solução, e explica o motivo antes.",
       },
       {
-        question: "Como é definido o valor de um projeto?",
+        question: "Quanto tempo leva?",
         answer:
-          "Depois de entender o problema, enviamos uma proposta com escopo, prazo e investimento. O valor depende da complexidade e dos sistemas envolvidos.",
+          "Depende do tamanho do processo e de quantos sistemas estão envolvidos: uma automação de cobrança é bem diferente de um sistema web completo. Por isso não há prazo antes de entender o seu caso. Depois do diagnóstico, o prazo vem por escrito na proposta.",
+      },
+      {
+        question: "Quanto custa?",
+        answer:
+          "Depende do que precisa ser feito e dos sistemas envolvidos. O diagnóstico é gratuito. Depois dele, você recebe uma proposta com escopo, prazo e investimento, e só decide depois de ler.",
+      },
+      {
+        question: "E se algo parar de funcionar depois da entrega?",
+        answer:
+          "As soluções registram o que foi executado e avisam quando algo falha, para que nada pare em silêncio. Quando possível, o que falhou pode ser reenviado. O suporte depois da entrega pode ser contratado, nas condições combinadas na proposta.",
       },
     ],
   },
@@ -998,23 +1019,23 @@ export const serviceOptions = [
 ] as const;
 
 export const contactPage = {
-  headline: "Vamos conversar sobre o que sua empresa precisa melhorar?",
+  headline: "Conte o que está travando na sua empresa.",
   intro:
-    "Conte um pouco sobre sua operação e o desafio que deseja resolver. O diagnóstico é gratuito: entendemos o contexto e avaliamos os próximos passos, sem compromisso.",
-  firstTalkTitle: "O que o diagnóstico gratuito esclarece",
+    "Pode ser uma tarefa que toma a manhã da equipe, uma agenda controlada no papel, dois sistemas que não conversam ou um site que não traz contato. O diagnóstico é gratuito e sem compromisso, e a resposta é franca.",
+  firstTalkTitle: "O que você leva do diagnóstico gratuito",
   firstTalk: [
-    "Como o processo funciona hoje e onde ele trava.",
-    "Quais sistemas estão envolvidos.",
-    "Se a solução é tecnicamente viável.",
-    "Quais seriam os próximos passos.",
-    "Sem custo e sem compromisso de contratação.",
+    "Onde o processo trava hoje e o que dá para tirar das mãos da equipe.",
+    "Se os sistemas que você já usa conseguem trabalhar juntos.",
+    "Uma resposta direta: dá ou não dá para resolver, e de que jeito.",
+    "Por onde começar, se fizer sentido seguir.",
+    "Tudo sem custo e sem compromisso de contratar.",
   ],
   nextStepsTitle: "Como funciona o primeiro contato",
   nextSteps: [
     "Você descreve o desafio pelo formulário ou pelos canais diretos.",
-    "Analisamos a mensagem e, se precisar, pedimos mais detalhes.",
-    "Combinamos uma conversa para entender o processo e os sistemas.",
-    "Se a SSNEX puder ajudar, enviamos uma proposta com escopo, entregas, prazo e investimento.",
+    "A SSNEX lê a sua mensagem e, se precisar, pede mais detalhes.",
+    "Vocês combinam uma conversa para entender o processo e os sistemas.",
+    "Se a SSNEX puder ajudar, você recebe uma proposta com escopo, entregas, prazo e investimento.",
   ],
   channelsTitle: "Canais diretos",
   form: {
@@ -1036,7 +1057,7 @@ export const contactPage = {
     submit: "Enviar solicitação",
     sending: "Enviando…",
     success:
-      "Mensagem enviada com sucesso! Obrigado pelo contato. Vamos analisar as informações e retornar assim que possível.",
+      "Mensagem enviada com sucesso! Obrigado pelo contato. A SSNEX vai analisar as informações e retornar assim que possível.",
     error:
       "Não foi possível enviar sua mensagem agora. Tente novamente ou entre em contato diretamente pelo WhatsApp ou e-mail:",
     tooFast: "Por segurança, aguarde alguns segundos e envie novamente.",

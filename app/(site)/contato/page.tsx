@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Contato e diagnóstico",
     description:
-      "Conte o desafio da sua empresa com automação de processos, integração de sistemas, inteligência artificial ou suporte tecnológico e solicite um diagnóstico.",
+      "Conte o que está travando na sua empresa e receba um diagnóstico gratuito e sem compromisso, com uma resposta franca sobre o que dá para resolver.",
     path: "/contato",
   }),
 };

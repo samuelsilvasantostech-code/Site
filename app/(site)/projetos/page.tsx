@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Projetos de automação, integração e sites",
     description:
-      "Exemplos reais de automação de processos, integração de sistemas por APIs e webhooks e centralização de dados: problema, solução, fluxo e tecnologias.",
+      "Cobranças automáticas, leads em tempo real, atendimento integrado ao ERP e mais: projetos da trajetória do fundador da SSNEX, com o problema, a solução e o resultado.",
     path: "/projetos",
   }),
 };

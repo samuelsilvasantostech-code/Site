@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Sobre a SSNEX",
     description:
-      "A SSNEX nasceu da experiência prática com operações, implantação de tecnologia e integração de sistemas. Conheça a abordagem e o fundador.",
+      "Do atendimento ao cliente para a tecnologia: conheça a história do fundador da SSNEX e como ele trabalha, falando direto com você do diagnóstico à entrega.",
     path: "/sobre",
   }),
 };
